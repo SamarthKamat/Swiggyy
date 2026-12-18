@@ -1,0 +1,42 @@
+/* ---------- shared WebGL world + projected labels ---------- */
+.world-host { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #1A2440 0%, #0B1220 60%); }
+.world-host.full { position: absolute; inset: 0; }
+.world-root { position: absolute; inset: 0; }
+.world-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.world-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.w-label { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .45s var(--cr-ease-out); will-change: transform; }
+.w-label.on { opacity: 1; }
+.w-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+.w-txt { position: absolute; left: 14px; top: 0; transform: translateY(-50%); white-space: nowrap; padding: 7px 11px; border-radius: 11px; background: rgba(11, 16, 30, .72); border: 1px solid rgba(255, 255, 255, .16); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.w-txt b { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.005em; }
+.w-txt small { display: block; font-size: 11px; font-weight: 600; opacity: .72; margin-top: 1px; }
+.w-orange .w-dot { background: var(--cr-orange); box-shadow: 0 0 0 4px rgba(255, 82, 0, .28), 0 0 20px rgba(255, 82, 0, .9); }
+.w-orange .w-txt { border-color: rgba(255, 138, 61, .55); }
+.w-green .w-dot { background: #3DDC97; box-shadow: 0 0 0 4px rgba(61, 220, 151, .25), 0 0 20px rgba(61, 220, 151, .8); }
+.w-green .w-txt { border-color: rgba(61, 220, 151, .5); }
+.w-ghost .w-dot { width: 8px; height: 8px; left: -4px; top: -4px; background: rgba(255, 255, 255, .7); box-shadow: none; }
+.w-ghost .w-txt { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; padding: 0 6px; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+.w-ghost .w-txt b { font-weight: 700; opacity: .8; }
+.w-van .w-dot { background: var(--cr-orange); animation: pulse 1.2s infinite; }
+.w-van .w-txt { background: var(--cr-orange); border-color: rgba(255, 255, 255, .35); }
+.phone-world .w-txt { padding: 5px 8px; border-radius: 9px; }
+.phone-world .w-txt b { font-size: 11px; }
+.phone-world .w-txt small { font-size: 10px; }
+.w-label.flip .w-txt { left: auto; right: 14px; }
+
+/* ---------- real-terrain map (three/geo/terrain.js) ---------- */
+.geo-root { position: absolute; inset: 0; overflow: hidden; background: #0b0f14; }
+.geo-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.geo-overlay { position: absolute; inset: 0; pointer-events: none; }
+.geo-label { position: absolute; left: 0; top: 0; color: #fff; opacity: 0; will-change: transform, opacity; }
+.geo-label i { position: absolute; left: -1px; bottom: 0; width: 2px; height: 46px; background: linear-gradient(to top, #fff, rgba(255, 255, 255, .15)); }
+.geo-label .tag { position: absolute; bottom: 46px; left: 0; transform: translateX(-50%); white-space: nowrap; background: rgba(12, 14, 18, .72); padding: 7px 11px; border-radius: 11px; font: 700 13px/1.2 var(--cr-font-ui); display: flex; flex-direction: column; gap: 1px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.geo-label .tag small { font-weight: 600; opacity: .78; font-size: 11px; }
+.geo-label.hub .tag { background: rgba(255, 82, 0, .92); }
+.geo-label.gim .tag { background: rgba(16, 150, 100, .92); }
+.geo-label.water b { font: italic 600 21px Georgia, serif; opacity: .82; transform: translate(-50%, -50%); position: absolute; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+.geo-label.chip .tag, .geo-label.ringlbl .tag { bottom: 0; transform: translate(-50%, 50%); }
+.geo-label.ringlbl .tag { background: rgba(255, 82, 0, .18); box-shadow: inset 0 0 0 1px rgba(255, 140, 80, .6); }
+.geo-attrib { position: absolute; right: 10px; bottom: 6px; font: 500 10px/1.3 var(--cr-font-ui); color: rgba(255, 255, 255, .72); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); pointer-events: none; z-index: 5; text-align: right; max-width: 70%; }
+.phone-world .geo-label .tag { padding: 5px 8px; font-size: 11px; } .phone-world .geo-label .tag small { font-size: 9.5px; } .phone-world .geo-label i { height: 28px; } .phone-world .geo-label .tag { bottom: 28px; }
+.phone-world .geo-attrib { font-size: 8px; } .phone-world .geo-label.water b { font-size: 14px; }

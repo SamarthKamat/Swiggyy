@@ -1,0 +1,323 @@
+{
+ "assumptions": {
+  "gim_students": 1300,
+  "gim_note": "685 joined the 2026–28 batch; two batches ≈ 1,300",
+  "residents": 1200,
+  "reach_base": 0.7,
+  "reach_cons": 0.5,
+  "reach_opt": 0.9,
+  "pod_share_of_meals": 0.4,
+  "avg_pod_size": 4,
+  "runs_per_day": 3,
+  "days_per_week": 7,
+  "academic_weeks": 40,
+  "run_fee_per_meal": 15,
+  "take_rate": 0.18,
+  "ads_per_cart": 3,
+  "im_attach": 0.25,
+  "im_basket": 120,
+  "im_margin": 0.15,
+  "first_mile_per_cart": 14,
+  "payment_cost_pct": 0.01,
+  "support_promos_per_cart": 10,
+  "run_day_costs": {
+   "EV cargo 3W lease": 400,
+   "Driver (5 PM–1 AM shift)": 750,
+   "Charging": 160,
+   "Insurance, hot-boxes, GPS": 190
+  },
+  "contingency": 0.1,
+  "last_yard_monthly": {
+   "4 Shelf Captains (₹3,000 student stipend)": 12000,
+   "OTP shelf amortised (₹60k / 12 mo)": 5000
+  },
+  "route_km_one_way": 30,
+  "ondemand_rider_cost_per_km": 8,
+  "fee_stack_today": 60,
+  "gate_minutes_after": 3
+ },
+ "run_cost": 550.0,
+ "day_cost": 1650.0,
+ "runs_week": 21,
+ "meals_per_cart": 1.43,
+ "scenarios": {
+  "conservative": {
+   "meals_week": 630.0,
+   "carts_week": 441.0,
+   "carts_per_run": 21.0,
+   "meals_per_run": 30.0,
+   "cart_value": 335.71,
+   "revenue": {
+    "Restaurant commission (18%)": 60.43,
+    "Run fee (₹15 × meals in cart)": 21.43,
+    "Run Menu featured listings": 3,
+    "Instamart attach margin": 4.5
+   },
+   "cost": {
+    "First-mile hub consolidation": 14,
+    "Line-haul EV run": 26.19,
+    "Last-yard (shelf + Shelf Captains)": 8.9,
+    "Payments": 3.57,
+    "Support, refunds, promos": 10
+   },
+   "rev_total": 89.36,
+   "cost_total": 62.66,
+   "contribution_per_cart": 26.7,
+   "contribution_margin_pct": 7.95,
+   "breakeven_carts_per_run": 10.4,
+   "food_gmv_week": 148050.0,
+   "food_gmv_year": 5922000.0,
+   "im_gmv_year": 529200.0,
+   "contribution_week": 11774.42,
+   "contribution_year": 470976.92
+  },
+  "base": {
+   "meals_week": 882.0,
+   "carts_week": 617.4,
+   "carts_per_run": 29.4,
+   "meals_per_run": 42.0,
+   "cart_value": 335.71,
+   "revenue": {
+    "Restaurant commission (18%)": 60.43,
+    "Run fee (₹15 × meals in cart)": 21.43,
+    "Run Menu featured listings": 3,
+    "Instamart attach margin": 4.5
+   },
+   "cost": {
+    "First-mile hub consolidation": 14,
+    "Line-haul EV run": 18.71,
+    "Last-yard (shelf + Shelf Captains)": 6.35,
+    "Payments": 3.57,
+    "Support, refunds, promos": 10
+   },
+   "rev_total": 89.36,
+   "cost_total": 52.63,
+   "contribution_per_cart": 36.72,
+   "contribution_margin_pct": 10.94,
+   "breakeven_carts_per_run": 9.92,
+   "food_gmv_week": 207270.0,
+   "food_gmv_year": 8290800.0,
+   "im_gmv_year": 740880.0,
+   "contribution_week": 22673.42,
+   "contribution_year": 906936.92
+  },
+  "optimistic": {
+   "meals_week": 1134.0,
+   "carts_week": 793.8,
+   "carts_per_run": 37.8,
+   "meals_per_run": 54.0,
+   "cart_value": 335.71,
+   "revenue": {
+    "Restaurant commission (18%)": 60.43,
+    "Run fee (₹15 × meals in cart)": 21.43,
+    "Run Menu featured listings": 3,
+    "Instamart attach margin": 4.5
+   },
+   "cost": {
+    "First-mile hub consolidation": 14,
+    "Line-haul EV run": 14.55,
+    "Last-yard (shelf + Shelf Captains)": 4.94,
+    "Payments": 3.57,
+    "Support, refunds, promos": 10
+   },
+   "rev_total": 89.36,
+   "cost_total": 47.06,
+   "contribution_per_cart": 42.29,
+   "contribution_margin_pct": 12.6,
+   "breakeven_carts_per_run": 9.68,
+   "food_gmv_week": 266490.0,
+   "food_gmv_year": 10659600.0,
+   "im_gmv_year": 952560.0,
+   "contribution_week": 33572.42,
+   "contribution_year": 1342896.92
+  }
+ },
+ "ondemand_today": {
+  "cost": 494,
+  "revenue": 102.3,
+  "contribution": -401.7
+ },
+ "slot_split": {
+  "snack": 0.22,
+  "dinner": 0.42,
+  "mid": 0.36
+ },
+ "slots": [
+  {
+   "id": "snack",
+   "name": "Snack Run",
+   "time": "6:00 PM",
+   "cutoff": "5:15 PM",
+   "share": 0.22,
+   "why": "Evening snacks 44.5% > lunch 34.1%"
+  },
+  {
+   "id": "dinner",
+   "name": "Dinner Run",
+   "time": "8:30 PM",
+   "cutoff": "7:45 PM",
+   "share": 0.42,
+   "why": "Dinner 86.1%: anchor run"
+  },
+  {
+   "id": "mid",
+   "name": "Midnight Run",
+   "time": "11:45 PM",
+   "cutoff": "11:00 PM",
+   "share": 0.36,
+   "why": "Midnight 74.0%: exam/club nights"
+  }
+ ],
+ "student_value": {
+  "fee_today": 60,
+  "fee_campusrun": 15,
+  "saving_per_meal": 45,
+  "gate_minutes_today": 16.2,
+  "gate_minutes_after": 3,
+  "minutes_saved_per_order": 13.2,
+  "hours_saved_per_week_gim": 194.04,
+  "savings_per_week_gim": 39690.0
+ },
+ "restaurant_value": {
+  "partners": 15,
+  "orders_per_partner_week": 41.16,
+  "revenue_per_partner_week": 13818.0
+ },
+ "pilot_weeks": [
+  {
+   "week": 1,
+   "ramp": 0.45,
+   "carts_per_run": 13.23,
+   "contribution": -4260.65,
+   "contribution_per_cart": -15.34
+  },
+  {
+   "week": 2,
+   "ramp": 0.6,
+   "carts_per_run": 17.64,
+   "contribution": 7414.82,
+   "contribution_per_cart": 20.02
+  },
+  {
+   "week": 3,
+   "ramp": 0.75,
+   "carts_per_run": 22.05,
+   "contribution": 13136.8,
+   "contribution_per_cart": 28.37
+  },
+  {
+   "week": 4,
+   "ramp": 0.85,
+   "carts_per_run": 24.99,
+   "contribution": 16951.45,
+   "contribution_per_cart": 32.3
+  },
+  {
+   "week": 5,
+   "ramp": 1.0,
+   "carts_per_run": 29.4,
+   "contribution": 22673.42,
+   "contribution_per_cart": 36.72
+  },
+  {
+   "week": 6,
+   "ramp": 1.0,
+   "carts_per_run": 29.4,
+   "contribution": 22673.42,
+   "contribution_per_cart": 36.72
+  },
+  {
+   "week": 7,
+   "ramp": 1.0,
+   "carts_per_run": 29.4,
+   "contribution": 22673.42,
+   "contribution_per_cart": 36.72
+  },
+  {
+   "week": 8,
+   "ramp": 1.0,
+   "carts_per_run": 29.4,
+   "contribution": 22673.42,
+   "contribution_per_cart": 36.72
+  }
+ ],
+ "tam": {
+  "higher_ed_students": "4.33 Cr (AISHE 2021-22)",
+  "colleges": 45473,
+  "universities": 1168,
+  "target_campuses_2029": 500,
+  "note": "Target = residential campuses 10–40 km from the nearest restaurant cluster; list to be validated with Swiggy serviceability data"
+ },
+ "scale": [
+  {
+   "phase": "Pilot",
+   "when": "Feb–Mar 2027",
+   "campuses": 1,
+   "residents": 1200,
+   "live_weeks": 8,
+   "students_reached": 1200,
+   "carts": 4939.2,
+   "meals": 7056.0,
+   "food_gmv": 1658160.0,
+   "im_gmv": 148176.0,
+   "contribution": 181387.38,
+   "contribution_per_cart": 36.72,
+   "carts_per_run": 29.4
+  },
+  {
+   "phase": "Cluster",
+   "when": "Jul–Dec 2027",
+   "campuses": 25,
+   "residents": 1500,
+   "live_weeks": 20,
+   "students_reached": 37500,
+   "carts": 385875.0,
+   "meals": 551250.0,
+   "food_gmv": 129543750.0,
+   "im_gmv": 11576250.0,
+   "contribution": 16105024.04,
+   "contribution_per_cart": 41.74,
+   "carts_per_run": 36.75
+  },
+  {
+   "phase": "Scale",
+   "when": "2028",
+   "campuses": 150,
+   "residents": 1500,
+   "live_weeks": 30,
+   "students_reached": 225000,
+   "carts": 3472875.0,
+   "meals": 4961250.0,
+   "food_gmv": 1165893750.0,
+   "im_gmv": 104186250.0,
+   "contribution": 144945216.35,
+   "contribution_per_cart": 41.74,
+   "carts_per_run": 36.75
+  },
+  {
+   "phase": "National",
+   "when": "2029",
+   "campuses": 500,
+   "residents": 1500,
+   "live_weeks": 36,
+   "students_reached": 750000,
+   "carts": 13891500.0,
+   "meals": 19845000.0,
+   "food_gmv": 4663575000.0,
+   "im_gmv": 416745000.0,
+   "contribution": 579780865.38,
+   "contribution_per_cart": 41.74,
+   "carts_per_run": 36.75
+  }
+ ],
+ "pilot_budget": {
+  "EV run vehicle + driver (56 days)": 92400.0,
+  "OTP drop shelf (48 insulated cubbies + tablet)": 60000,
+  "Shelf Captains (4 students × ₹3,000 × 2 months)": 24000,
+  "Launch: ₹0 run-fee week + posters + wing contests": 40000,
+  "DineCash rewards for Wing Pods & referrals": 30000,
+  "Contingency (10%)": 24600.0
+ },
+ "pilot_total": 271000.0,
+ "pilot_contribution_8w": 123936.11
+}

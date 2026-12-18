@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Swiggy CampusRun · Team Syntara (GIM) · shared design tokens
+   Used by: deck (HTML → PDF/PPTX), prototype website, video renders.
+   Fonts are relative to this file: brand/fonts/*.ttf (variable fonts).
+   ========================================================================== */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/PlusJakartaSans-VF.ttf") format("truetype"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/BricolageGrotesque-VF.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-VF.ttf") format("truetype"); font-weight: 100 800; font-display: block; }
+
+:root {
+  /* Core brand */
+  --cr-orange: #FF5200;        /* primary: Swiggy-style vibrant orange */
+  --cr-orange-2: #FC8019;      /* classic warm orange: gradients, hovers */
+  --cr-orange-3: #FFB27A;      /* soft orange: tints, chart secondary */
+  --cr-orange-wash: #FFE8D9;   /* very light orange wash */
+
+  /* Neutrals (warm) */
+  --cr-ink: #14110F;           /* darkest background / headline text */
+  --cr-ink-2: #1F1A17;         /* dark cards */
+  --cr-ink-3: #2C2521;         /* dark borders, dark chips */
+  --cr-text: #1B1714;          /* body text on light */
+  --cr-muted: #6E645C;         /* secondary text on light */
+  --cr-faint: #A39890;         /* tertiary text / axis labels */
+  --cr-line: #EADFD4;          /* hairlines on light */
+  --cr-cream: #FFF6EE;         /* light page background */
+  --cr-sand: #F7EADD;          /* cards on cream */
+  --cr-paper: #FFFFFF;
+
+  /* Semantic */
+  --cr-green: #1BA672;         /* success, veg, positive economics */
+  --cr-green-wash: #DDF4EA;
+  --cr-red: #E5484D;           /* problems, negative economics, non-veg */
+  --cr-red-wash: #FDE4E4;
+  --cr-amber: #F5A524;         /* warnings */
+
+  /* Ecosystem accents (one per Swiggy surface) */
+  --cr-food: #FF5200;          /* Swiggy Food */
+  --cr-instamart: #B4179A;     /* Instamart: magenta */
+  --cr-dineout: #E89B0C;       /* Dineout: amber */
+  --cr-scenes: #5B4BF5;        /* Scenes: electric indigo */
+  --cr-ai: #7C5CFF;            /* Run Captain AI / MCP: violet */
+  --cr-ai-grad: linear-gradient(120deg, #7C5CFF 0%, #FF5200 100%);
+  --cr-orange-grad: linear-gradient(135deg, #FF5200 0%, #FC8019 60%, #FFB27A 100%);
+
+  /* Slot identities */
+  --cr-slot-snack: #F59E0B;    /* 6:00 PM Snack Run: sunset amber */
+  --cr-slot-dinner: #FF5200;   /* 8:30 PM Dinner Run: brand orange */
+  --cr-slot-mid: #6D5DF6;      /* 11:45 PM Midnight Run: night violet */
+  --cr-night: #0B1220;         /* 3D night sky / midnight surfaces */
+  --cr-night-2: #131C31;
+
+  /* Type */
+  --cr-font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --cr-font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cr-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Shape & depth */
+  --cr-r-xs: 8px; --cr-r-sm: 12px; --cr-r-md: 18px; --cr-r-lg: 26px; --cr-r-xl: 36px;
+  --cr-shadow-1: 0 1px 2px rgba(20, 17, 15, .06), 0 2px 8px rgba(20, 17, 15, .06);
+  --cr-shadow-2: 0 6px 24px rgba(20, 17, 15, .10), 0 2px 6px rgba(20, 17, 15, .06);
+  --cr-shadow-3: 0 24px 60px rgba(20, 17, 15, .18), 0 6px 18px rgba(20, 17, 15, .10);
+  --cr-glow-orange: 0 0 0 1px rgba(255, 82, 0, .25), 0 12px 40px rgba(255, 82, 0, .35);
+
+  /* Motion */
+  --cr-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --cr-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --cr-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}

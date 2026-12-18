@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+site/dist/
+site/CampusRun_Website.html
+site/src/styles/brand-tokens.gen.css
+site/src/assets/photos/index.gen.js
+site/qa/shots/
+__pycache__/
+*.log
+.DS_Store
+
+# secrets and private data: never commit
+.env
+.env.*
+config.local.js
+responses.csv
+*.xlsx

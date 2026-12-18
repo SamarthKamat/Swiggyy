@@ -1,0 +1,30 @@
+// Top navigation: our CampusRun lock-up ("Swiggy" in plain text), route links and the prototype-mode badge.
+import { h } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import { useStore } from '../lib/store.js';
+import { ui } from '../state.js';
+import { mcpState } from '../mcp/index.js';
+import { Lockup, Icon } from './common.jsx';
+
+const LINKS = [['/', 'Story', 'nav-home'], ['/app', 'Prototype', 'nav-app'], ['/partner', 'Restaurant partner', 'nav-partner'], ['/ops', 'Ops & economics', 'nav-ops'], ['/insights', 'Survey insights', 'nav-insights']];
+export function Nav() {
+  const route = useStore(ui, (s) => s.route);
+  const mode = useStore(mcpState, (s) => s.mode);
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState('light');
+  useEffect(() => { const f = (e) => setTheme(e.detail || 'light'); window.addEventListener('navtheme', f); return () => window.removeEventListener('navtheme', f); }, []);
+  useEffect(() => { const f = () => setScrolled(window.scrollY > 12); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
+  const home = route === '/'; const dark = home && theme !== 'light';
+  return (
+    <nav class={`nav ${home ? 'home' : ''} ${dark ? 'dark' : ''} t-${home ? theme : 'page'} ${scrolled ? 'scrolled' : ''}`}>
+      <a href="#/" class="nav-brand" aria-label="Swiggy CampusRun home"><Lockup size={30} dark={dark} /></a>
+      <div class="nav-links">
+        {LINKS.map(([to, label, id]) => <a href={`#${to}`} data-demo={id} class={route === to ? 'on' : ''}>{label}</a>)}
+      </div>
+      <div class="nav-right">
+        <span class={`nav-badge ${mode}`} title="All restaurants, products, people and events are fictional"><i class="dot" />Concept prototype · {mode === 'live' ? 'Live Swiggy MCP' : 'Simulated Swiggy MCP'}</span>
+        {route !== '/app' && <a class="btn sm primary" href="#/app" data-demo="nav-try">Open the app <Icon name="arrow-right" size={14} /></a>}
+      </div>
+    </nav>
+  );
+}

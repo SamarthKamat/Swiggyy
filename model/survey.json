@@ -1,0 +1,330 @@
+{
+ "n": 173,
+ "college": "Goa Institute of Management (GIM), Sanquelim, Goa",
+ "window": "26 Nov 2026 20:44 – 27 Nov 2026 16:46 IST",
+ "team": "Team Syntara",
+ "programs": [
+  {
+   "label": "PGDM (Core)",
+   "raw": "PGDM (Core)",
+   "count": 82,
+   "pct": 47.4
+  },
+  {
+   "label": "PGDM – BDA",
+   "raw": "PGDM – BDA",
+   "count": 48,
+   "pct": 27.7
+  },
+  {
+   "label": "PGDM – BIFS",
+   "raw": "PGDM – BIFS",
+   "count": 22,
+   "pct": 12.7
+  },
+  {
+   "label": "PGDM – HCM",
+   "raw": "PGDM – HCM",
+   "count": 21,
+   "pct": 12.1
+  }
+ ],
+ "stay": [
+  {
+   "label": "On-campus hostel",
+   "raw": "On-campus Hostel",
+   "count": 160,
+   "pct": 92.5
+  },
+  {
+   "label": "Off-campus",
+   "raw": "Off-campus (Sanquelim / Poriem / nearby)",
+   "count": 13,
+   "pct": 7.5
+  }
+ ],
+ "q3_failure": [
+  {
+   "label": "Restaurant \"unserviceable\"",
+   "raw": "Yes — restaurant showed \"unserviceable\" / outside delivery radius",
+   "count": 86,
+   "pct": 49.7
+  },
+  {
+   "label": "Abandoned cart: fees too high",
+   "raw": "Yes — abandoned cart because delivery + platform + small-cart fees were too high",
+   "count": 53,
+   "pct": 30.6
+  },
+  {
+   "label": "Ordered, but long wait / gate hassle",
+   "raw": "Ordered successfully, but faced long waits or gate pickup hassle",
+   "count": 26,
+   "pct": 15.0
+  },
+  {
+   "label": "Never tried",
+   "raw": "Never tried ordering to campus",
+   "count": 8,
+   "pct": 4.6
+  }
+ ],
+ "q4_reasons": [
+  {
+   "label": "Mess menu fatigue",
+   "match": "Mess menu",
+   "count": 140,
+   "pct": 80.9
+  },
+  {
+   "label": "Late-night hunger (after 10 PM)",
+   "match": "Late-night",
+   "count": 128,
+   "pct": 74.0
+  },
+  {
+   "label": "Group / wing hangouts",
+   "match": "Group hangouts",
+   "count": 113,
+   "pct": 65.3
+  },
+  {
+   "label": "Specific cuisine or high-protein",
+   "match": "Craving specific",
+   "count": 85,
+   "pct": 49.1
+  }
+ ],
+ "q5_spend": [
+  {
+   "label": "Under ₹150",
+   "raw": "Under ₹150",
+   "count": 30,
+   "pct": 17.3
+  },
+  {
+   "label": "₹150 – ₹250",
+   "raw": "₹150 – ₹250",
+   "count": 79,
+   "pct": 45.7
+  },
+  {
+   "label": "₹250 – ₹350",
+   "raw": "₹250 – ₹350",
+   "count": 48,
+   "pct": 27.7
+  },
+  {
+   "label": "Above ₹350",
+   "raw": "Above ₹350",
+   "count": 16,
+   "pct": 9.2
+  }
+ ],
+ "q6_frustration": [
+  {
+   "label": "Gate walk + rider wait",
+   "raw": "Walking to the main gate and waiting for the delivery partner",
+   "count": 77,
+   "pct": 44.5
+  },
+  {
+   "label": "Fee stack on small orders",
+   "raw": "Extra fees (delivery + small-cart + platform fee) inflating small orders",
+   "count": 58,
+   "pct": 33.5
+  },
+  {
+   "label": "Group order + UPI chasing",
+   "raw": "Coordinating group orders and chasing friends for UPI splits",
+   "count": 26,
+   "pct": 15.0
+  },
+  {
+   "label": "Cold or late food",
+   "raw": "Food arriving cold or delayed",
+   "count": 12,
+   "pct": 6.9
+  }
+ ],
+ "q7_gate": [
+  {
+   "label": "< 10 min",
+   "raw": "Under 10 minutes",
+   "count": 19,
+   "pct": 11.0
+  },
+  {
+   "label": "10–15 min",
+   "raw": "10 – 15 minutes",
+   "count": 56,
+   "pct": 32.4
+  },
+  {
+   "label": "15–20 min",
+   "raw": "15 – 20 minutes",
+   "count": 66,
+   "pct": 38.2
+  },
+  {
+   "label": "> 20 min",
+   "raw": "More than 20 minutes",
+   "count": 32,
+   "pct": 18.5
+  }
+ ],
+ "q8_windows": [
+  {
+   "label": "Lunch 1–2 PM",
+   "match": "Lunch",
+   "count": 59,
+   "pct": 34.1
+  },
+  {
+   "label": "Evening snacks 5–6:30 PM",
+   "match": "Evening Snacks",
+   "count": 77,
+   "pct": 44.5
+  },
+  {
+   "label": "Dinner 8–9:30 PM",
+   "match": "Dinner",
+   "count": 149,
+   "pct": 86.1
+  },
+  {
+   "label": "Midnight 11 PM–12:30 AM",
+   "match": "Midnight",
+   "count": 128,
+   "pct": 74.0
+  }
+ ],
+ "q9_slot": [
+  {
+   "label": "Definitely yes",
+   "raw": "Definitely yes",
+   "count": 87,
+   "pct": 50.3
+  },
+  {
+   "label": "Probably yes",
+   "raw": "Probably yes",
+   "count": 49,
+   "pct": 28.3
+  },
+  {
+   "label": "Maybe (depends on variety)",
+   "raw": "Maybe, depends on restaurant variety",
+   "count": 27,
+   "pct": 15.6
+  },
+  {
+   "label": "No, instant only",
+   "raw": "No, I only want instant on-demand delivery",
+   "count": 10,
+   "pct": 5.8
+  }
+ ],
+ "q10_freq": [
+  {
+   "label": "3+ / week",
+   "raw": "3+ times a week",
+   "count": 52,
+   "pct": 30.1
+  },
+  {
+   "label": "1–2 / week",
+   "raw": "1 – 2 times a week",
+   "count": 86,
+   "pct": 49.7
+  },
+  {
+   "label": "2–3 / month",
+   "raw": "2 – 3 times a month",
+   "count": 25,
+   "pct": 14.5
+  },
+  {
+   "label": "Rarely / never",
+   "raw": "Rarely / Never",
+   "count": 10,
+   "pct": 5.8
+  }
+ ],
+ "q11_features": [
+  {
+   "label": "Wing Pod + auto UPI split",
+   "match": "Hostel Wing Pooling",
+   "count": 134,
+   "pct": 77.5
+  },
+  {
+   "label": "Instamart add-ons in same run",
+   "match": "Instamart",
+   "count": 122,
+   "pct": 70.5
+  },
+  {
+   "label": "OTP drop shelf (no gate wait)",
+   "match": "OTP-secured",
+   "count": 106,
+   "pct": 61.3
+  },
+  {
+   "label": "AI order planner",
+   "match": "AI order planner",
+   "count": 97,
+   "pct": 56.1
+  },
+  {
+   "label": "Weekend Dineout 20% off",
+   "match": "Dineout",
+   "count": 79,
+   "pct": 45.7
+  }
+ ],
+ "q12_healthy": [
+  {
+   "label": "Yes, regularly",
+   "raw": "Yes, regularly",
+   "count": 80,
+   "pct": 46.2
+  },
+  {
+   "label": "Occasionally",
+   "raw": "Occasionally",
+   "count": 63,
+   "pct": 36.4
+  },
+  {
+   "label": "No, comfort food",
+   "raw": "No, I mostly order comfort/fast food",
+   "count": 30,
+   "pct": 17.3
+  }
+ ],
+ "headline": {
+  "failed_or_abandoned_pct": 80.3,
+  "unserviceable_pct": 49.7,
+  "fee_abandon_pct": 30.6,
+  "any_friction_pct": 95.4,
+  "slot_yes_pct": 78.6,
+  "slot_definitely_pct": 50.3,
+  "instant_only_pct": 5.8,
+  "weekly_intent_pct": 79.8,
+  "avg_gate_minutes": 16.2,
+  "gate_15plus_pct": 56.6,
+  "avg_spend_inr": 235,
+  "stated_orders_per_week": 1.89,
+  "calibrated_orders_per_week": 1.05,
+  "slot_yes_among_unserviceable_pct": 80.2,
+  "slot_yes_among_fee_abandoners_pct": 83.0,
+  "dinner_or_midnight_pct": 97.1,
+  "healthy_any_pct": 82.7,
+  "healthy_regular_pct": 46.2,
+  "avg_features_selected": 3.1,
+  "heavy_users_pct": 30.1,
+  "heavy_users_share_of_volume_pct": 65.4,
+  "hostel_pct": 92.5
+ }
+}

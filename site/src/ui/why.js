@@ -1,0 +1,36 @@
+// "Why this screen": the survey evidence and the Swiggy MCP tools behind each prototype screen.
+import { SURVEY, MODEL } from '../lib/model.js';
+const H = SURVEY.headline; const B = MODEL.scenarios.base; const SV = MODEL.student_value;
+const f = (k) => SURVEY.q11_features.find((x) => x.match === k).pct;
+export const WHY = {
+  onboarding: { stat: `${H.unserviceable_pct}%`, label: 'of GIM students have seen restaurants marked “unserviceable”',
+    points: ['GIM sits ≈30 km from the Mapusa restaurant cluster, outside every on-demand radius.', 'Onboarding turns that dead end into a schedule: verify with Student Rewards, detect the campus, show the runs that reach it.'],
+    tools: ['food.get_addresses', 'food.search_restaurants (campus → 0 open)', 'campusrun.get_run_menu'] },
+  home: { stat: `${H.dinner_or_midnight_pct}%`, label: 'order at dinner or midnight, so three fixed runs cover the demand',
+    points: [`Evening snacks (${SURVEY.q8_windows[1].pct}%) beat lunch (${SURVEY.q8_windows[0].pct}%), so the lunch slot became a 6 PM Snack Run.`, `${H.fee_abandon_pct}% abandoned carts over fees: one flat ₹15 run fee replaces a ≈₹60 fee stack.`, 'Fill-the-Run meters show live cart counts, nudging wings to fill a run before cut-off.'],
+    tools: ['campusrun.get_run_slots', 'food.search_restaurants (Run Hub address)'] },
+  restaurant: { stat: '18', label: 'Run-Ready kitchens batch-cook to the live forecast and pack at one cut-off',
+    points: ['Menus flag dishes that hold through the 35-minute line-haul; kitchens batch-cook them to the forecast and only pack at cut-off.', 'A Swiggy Food cart holds one restaurant, so CampusRun keeps that rule and switches carts cleanly.'],
+    tools: ['food.get_restaurant_menu', 'food.update_food_cart', 'food.get_food_cart'] },
+  captain: { stat: `${f('AI order planner')}%`, label: 'want an AI planner; 65.3% order for group hangouts',
+    points: ['Run Captain parses the crew, budget and diet, compares kitchens and builds one cart that fits everyone, all-in with GST and the ₹15 run fee.', 'search_menu takes vegFilter 0 or 1 only, so a mixed pod searches with 0 and the planner balances veg and non-veg.', 'The same tools work from ChatGPT or Claude through Swiggy MCP, with no app install.'],
+    tools: ['food.search_restaurants', 'food.search_menu (vegFilter 0|1)', 'food.update_food_cart', 'food.get_food_cart', 'im.search_products'] },
+  pod: { stat: `${f('Hostel Wing Pooling')}%`, label: 'asked for Wing Pods with automatic UPI split',
+    points: [`${SURVEY.q6_frustration[2].pct}% said chasing friends for UPI is their biggest frustration.`, `Pods put ${MODEL.meals_per_cart.toFixed(2)} meals in an average cart, so fewer, fuller carts ride each run.`, 'split_bill sends pay links: CampusRun never collects anyone’s UPI ID.'],
+    tools: ['campusrun.create_wing_pod', 'campusrun.join_wing_pod', 'campusrun.split_bill'] },
+  instamart: { stat: `${f('Instamart')}%`, label: 'want Instamart add-ons in the same run',
+    points: ['Snacks and essentials ride in the same van and land in the same cubby: no extra delivery fee.', 'Instamart’s update_cart replaces the whole cart, so the app always sends the full list.'],
+    tools: ['im.your_go_to_items', 'im.search_products', 'im.update_cart', 'im.get_cart'] },
+  checkout: { stat: `₹${SV.saving_per_meal}`, label: 'saved per meal: ₹60 fee stack → ₹15 run fee',
+    points: ['UPI follows Swiggy’s flow: place_food_order returns PENDING_PAYMENT, then check_payment_status, then confirm_order (orderId, addressId, lat, lng).', 'place_food_order is not idempotent, so the app never retries it automatically.', 'Instamart add-ons debit Swiggy Money and need no polling.'],
+    tools: ['food.fetch_food_coupons', 'food.get_payment_options', 'food.place_food_order', 'food.check_payment_status', 'food.confirm_order', 'im.checkout'] },
+  tracking: { stat: `₹${MODEL.run_cost}`, label: `per run for one EV van; break-even at ${B.breakeven_carts_per_run.toFixed(1)} carts`,
+    points: [`One ≈${MODEL.assumptions.route_km_one_way} km line-haul replaces dozens of 60 km rider round trips.`, `The base case fills ${B.carts_per_run.toFixed(1)} carts per run: ${(B.carts_per_run / B.breakeven_carts_per_run).toFixed(1)}× headroom over break-even.`, 'Hot-box temperature and stage updates come from track_food_order.'],
+    tools: ['food.track_food_order', 'campusrun.get_run_status'] },
+  shelf: { stat: `${H.avg_gate_minutes} min`, label: 'average gate walk + rider wait today, the #1 frustration (44.5%)',
+    points: ['Insulated cubbies at the gate hold the run for 45 minutes; an OTP opens yours.', `Pickup drops to ≈${MODEL.assumptions.gate_minutes_after} minutes: ${Math.round(SV.hours_saved_per_week_gim)} student-hours back every week at GIM.`],
+    tools: ['campusrun.assign_shelf_cubby'] },
+  weekend: { stat: `${f('Dineout')}%`, label: 'want weekend Dineout deals for the pod',
+    points: ['Dineout finds Panaji tables with a 20% student deal; FREE deals confirm straight from book_table.', 'Scenes adds events for the same group, turning a delivery habit into a weekend plan.'],
+    tools: ['scenes.discover_events', 'dineout.search_restaurants_dineout', 'dineout.get_available_slots', 'dineout.book_table'] },
+};

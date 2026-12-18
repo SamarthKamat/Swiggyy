@@ -1,0 +1,80 @@
+# Swiggy CampusRun · concept prototype (Team Syntara, GIM)
+
+This prototype is for Swiggy Food for Thought 2.0. It shows three scheduled runs a day (6:00 PM Snack, 8:30 PM Dinner, 11:45 PM Midnight) to a campus outside every on-demand radius.
+
+Every restaurant, product, person and event in it is fictional. "Swiggy" appears only as plain text beside our own CampusRun mark.
+
+Do not publish, showcase or share it without Swiggy's prior approval.
+
+## Run it
+
+```bash
+npm install
+npm run build              # dist/: index.html + one IIFE script + CSS, opens straight from file://
+npm test                   # mock Swiggy MCP + live-mode proxy + every app flow
+npm run qa                 # Playwright screenshots → qa/shots/1920x1080, qa/shots/1440x900
+npm run serve              # http://localhost:5173 · static site + live-mode proxy to mcp.swiggy.com
+npm run serve -- --mock    # live mode against the local mock OAuth/MCP server (offline demo)
+```
+
+Live mode (`npm run serve`) works as follows:
+- **Sign-in:** open `/auth/login` to sign in to Swiggy with OAuth 2.1 and PKCE (S256). You return to `/#/app?live=1`.
+- **Tokens:** they stay in the server's memory only. They are never written to disk, logged or sent to the browser.
+- **Order safety:** `place_food_order`, `checkout`, `book_table`, `place_event_order`, `confirm_order`, `create_address` and `delete_address` return a local dry run. To let them through, start the server with `--allow-real-orders` (or set `CAMPUSRUN_ALLOW_REAL_ORDERS=1`).
+
+## Routes
+
+| Route | What it shows |
+| --- | --- |
+| `#/` | Home: scroll-driven 3D tiffin studio, features, survey, the real-map Dinner Run, Run Captain trace, economics, pilot |
+| `#/app` | Phone prototype: 10 screens, Live 3D, MCP Inspector and "why this screen" panels |
+| `#/partner` | Restaurant partner console |
+| `#/ops` | Ops control tower and unit-economics calculator (model.json) |
+| `#/insights` | Survey insights from 173 GIM students |
+
+## Home page design
+
+- **Product studio hero.** A steel tiffin, lit by a real HDRI, sits in front of extruded CAMPUS RUN letters. Drag it to turn it. Scrolling explodes it into its three tiers: Snack, Dinner and Midnight. Leader-line labels count up to the survey shares (44.5%, 86.1%, 74.0%). Click a tier to focus it. A 3D text ring then introduces the flat ₹15 run fee.
+- **Real map of the Dinner Run.** The van drives the real 30.2 km road from the Mapusa Run Hub to the GIM gate, over real terrain and real satellite imagery. A HUD shows the clock, distance and hot-box temperature. Turn on *Explore freely* to orbit, pan and zoom.
+- **Interaction.** Smooth scroll (Lenis), a section rail, a magnetic cursor, tilt cards, a draggable menu rail with real dish photos, a dot-matrix survey chart with a hoverable legend, and an economics slider that redraws the break-even curve.
+- **Accessibility.** Smooth scroll and the custom cursor switch off for `prefers-reduced-motion` and for automated browsers.
+
+## Real-world map
+
+| Mode | Source | Key needed |
+| --- | --- | --- |
+| **Real terrain 3D** (default, works offline) | Imagery: Sentinel-2 cloudless 2023 by EOX (Copernicus data, CC BY-NC-SA 4.0, non-commercial). Elevation: AWS Terrain Tiles. Road: © OpenStreetMap contributors, routed with OSRM. All bundled in the build. | No |
+| **Google Maps** | The real Google Maps driving route Mapusa → GIM in satellite view, embedded | No (a Maps Embed API key is used if one is set) |
+| **Google 3D** | Google Photorealistic 3D Tiles streamed with `3d-tiles-renderer` | Yes: Map Tiles API |
+
+The Google 3D key is not in the code or the repo. To use one:
+
+1. In Google Cloud, enable **Map Tiles API** (and, optionally, **Maps Embed API**). Create an API key. Restrict it to those APIs and to your site's HTTP referrers.
+2. On the home page, open the map section, pick **Google 3D** and paste the key into the dialog. The key is kept in your browser's `localStorage` (`campusrun.gmapsKey`) and sent only to Google.
+3. If you host the site, you can instead define `window.CAMPUSRUN_CONFIG = { googleMapsKey: '…' }` in a script tag before `app.js`. Never commit a key.
+
+**ETA.** The plan uses ≈35 min for a dedicated night run with no stops. Google Maps shows up to ≈55 min for the same road in daytime traffic. The site says so in the map story. The hot-boxes hold food at 68°C either way.
+
+## Dinner Run timeline
+
+| Time | Step |
+| --- | --- |
+| 7:45 PM | Cut-off; the manifest locks. Run-Ready dishes are batch-cooked to the live forecast, so kitchens only pack. |
+| 7:45–7:52 | First-mile riders hand the sealed bags to the Mapusa Run Hub. |
+| 7:52 PM | The EV cargo 3-wheeler departs: ≈30 km, a 35-minute line-haul. |
+| ≈8:27 PM | The van reaches the GIM gate. |
+| 8:30 PM | The bags are in the OTP shelf. |
+
+Every run follows the same pattern: the van departs 7 minutes after cut-off and reaches the gate 3 minutes before slot time.
+
+## Scripted demo: `window.CR`
+
+`window.CR` drives the demo. Every method returns a Promise that resolves when the UI has settled. See `src/demo.js`.
+
+## Data and credits
+
+- **Survey.** `src/data/crosstabs.json` holds the aggregated cross-tabs from our Google Form (n = 173). The raw responses are private primary research and are not in this repo. `scripts/gen-data.mjs` rebuilds the cross-tabs only when `../responses.csv` is present.
+- **Dish photos.** From Wikimedia Commons, each under its own CC licence. Authors and licences are in `src/assets/photos/photos.json` and in the site's Credits panel. `scripts/fetch_photos.py` re-fetches them. Dishes without a suitable photo fall back to an icon.
+- **Studio lighting.** Poly Haven HDRI (CC0).
+- **Libraries.** three.js, Preact, Lenis and esbuild (MIT), Lucide icons (ISC) and 3d-tiles-renderer (Apache-2.0).
+- **Map data.** See *Real-world map* above. The Sentinel-2 imagery licence is non-commercial, which fits a student concept prototype.

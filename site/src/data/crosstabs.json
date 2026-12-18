@@ -1,0 +1,248 @@
+{
+ "n": 173,
+ "slotShort": [
+  "Definitely",
+  "Probably",
+  "Maybe",
+  "No (instant only)"
+ ],
+ "freqShort": [
+  "3+ / wk",
+  "1–2 / wk",
+  "2–3 / mo",
+  "Rarely"
+ ],
+ "slotXfreq": [
+  [
+   46,
+   41,
+   0,
+   0
+  ],
+  [
+   6,
+   37,
+   6,
+   0
+  ],
+  [
+   0,
+   8,
+   17,
+   2
+  ],
+  [
+   0,
+   0,
+   2,
+   8
+  ]
+ ],
+ "slotByFail": [
+  {
+   "label": "Unserviceable",
+   "n": 86,
+   "yes": 80.2,
+   "definitely": 52.3
+  },
+  {
+   "label": "Fee abandon",
+   "n": 53,
+   "yes": 83,
+   "definitely": 43.4
+  },
+  {
+   "label": "Gate hassle",
+   "n": 26,
+   "yes": 65.4,
+   "definitely": 53.8
+  },
+  {
+   "label": "Never tried",
+   "n": 8,
+   "yes": 75,
+   "definitely": 62.5
+  }
+ ],
+ "featLabels": [
+  "Wing Pod",
+  "Instamart",
+  "OTP shelf",
+  "AI planner",
+  "Dineout"
+ ],
+ "featByFrustration": [
+  {
+   "label": "Gate walk + wait",
+   "n": 77,
+   "values": [
+    80.5,
+    68.8,
+    66.2,
+    51.9,
+    48.1
+   ]
+  },
+  {
+   "label": "Fee stack",
+   "n": 58,
+   "values": [
+    75.9,
+    74.1,
+    60.3,
+    62.1,
+    43.1
+   ]
+  },
+  {
+   "label": "Group/UPI chasing",
+   "n": 26,
+   "values": [
+    73.1,
+    61.5,
+    57.7,
+    53.8,
+    38.5
+   ]
+  },
+  {
+   "label": "Cold / late",
+   "n": 12,
+   "values": [
+    75,
+    83.3,
+    41.7,
+    58.3,
+    58.3
+   ]
+  }
+ ],
+ "byProgram": [
+  {
+   "label": "PGDM Core",
+   "n": 82,
+   "slotYes": 75.6,
+   "weekly": 79.3,
+   "unserviceable": 47.6
+  },
+  {
+   "label": "BDA",
+   "n": 48,
+   "slotYes": 79.2,
+   "weekly": 81.3,
+   "unserviceable": 52.1
+  },
+  {
+   "label": "BIFS",
+   "n": 22,
+   "slotYes": 81.8,
+   "weekly": 72.7,
+   "unserviceable": 59.1
+  },
+  {
+   "label": "HCM",
+   "n": 21,
+   "slotYes": 85.7,
+   "weekly": 85.7,
+   "unserviceable": 42.9
+  }
+ ],
+ "winLabels": [
+  "Lunch",
+  "Snacks",
+  "Dinner",
+  "Midnight"
+ ],
+ "winCo": [
+  [
+   34.1,
+   13.9,
+   29.5,
+   23.1
+  ],
+  [
+   13.9,
+   44.5,
+   37,
+   37
+  ],
+  [
+   29.5,
+   37,
+   86.1,
+   63
+  ],
+  [
+   23.1,
+   37,
+   63,
+   74
+  ]
+ ],
+ "gateLabels": [
+  "<10",
+  "10–15",
+  "15–20",
+  ">20"
+ ],
+ "fruLabels": [
+  "Gate walk + wait",
+  "Fee stack",
+  "Group/UPI chasing",
+  "Cold / late"
+ ],
+ "gateXfru": [
+  [
+   8,
+   9,
+   1,
+   1
+  ],
+  [
+   32,
+   14,
+   9,
+   1
+  ],
+  [
+   20,
+   29,
+   11,
+   6
+  ],
+  [
+   17,
+   6,
+   5,
+   4
+  ]
+ ],
+ "perHour": {
+  "11/26 20:00": 2,
+  "11/26 21:00": 27,
+  "11/26 22:00": 23,
+  "11/26 23:00": 18,
+  "11/27 00:00": 6,
+  "11/27 01:00": 2,
+  "11/27 02:00": 1,
+  "11/27 03:00": 1,
+  "11/27 04:00": 3,
+  "11/27 08:00": 2,
+  "11/27 09:00": 7,
+  "11/27 10:00": 5,
+  "11/27 11:00": 5,
+  "11/27 12:00": 11,
+  "11/27 13:00": 12,
+  "11/27 14:00": 16,
+  "11/27 15:00": 8,
+  "11/27 16:00": 24
+ },
+ "featCount": [
+  0,
+  12,
+  35,
+  61,
+  52,
+  13
+ ]
+}

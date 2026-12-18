@@ -1,0 +1,91 @@
+{
+ "gim": [
+  {
+   "name": "Goa Institute of Management, NH748AA, Poriem, Satari, North Goa, Goa, 403505, India",
+   "lat": 15.5698374,
+   "lon": 74.0271058,
+   "type": "college",
+   "class": "amenity",
+   "bbox": [
+    "15.5670009",
+    "15.5727342",
+    "74.0245157",
+    "74.0290345"
+   ]
+  }
+ ],
+ "feira_alta": [],
+ "mapusa": [
+  {
+   "name": "Mapusa, Bardez, North Goa, Goa, 403507, India",
+   "lat": 15.590853,
+   "lon": 73.8102146,
+   "type": "administrative",
+   "class": "boundary",
+   "bbox": [
+    "15.5796153",
+    "15.6242767",
+    "73.7972367",
+    "73.8353455"
+   ]
+  }
+ ],
+ "bicholim": [
+  {
+   "name": "Bicholim, North Goa, Goa, India",
+   "lat": 15.5557695,
+   "lon": 73.977291,
+   "type": "administrative",
+   "class": "boundary",
+   "bbox": [
+    "15.4080924",
+    "15.7031597",
+    "73.8806963",
+    "74.1171598"
+   ]
+  },
+  {
+   "name": "Bicholim, North Goa, Goa, 403504, India",
+   "lat": 15.5901839,
+   "lon": 73.9457801,
+   "type": "town",
+   "class": "place",
+   "bbox": [
+    "15.5501839",
+    "15.6301839",
+    "73.9057801",
+    "73.9857801"
+   ]
+  }
+ ],
+ "sanquelim": [
+  {
+   "name": "Sankhali, Bicholim, North Goa, Goa, 403505, India",
+   "lat": 15.5626483,
+   "lon": 74.0114543,
+   "type": "town",
+   "class": "place",
+   "bbox": [
+    "15.5226483",
+    "15.6026483",
+    "73.9714543",
+    "74.0514543"
+   ]
+  }
+ ],
+ "panaji": [
+  {
+   "name": "Panaji, Tiswadi, North Goa, Goa, 403001, India",
+   "lat": 15.4989946,
+   "lon": 73.8282141,
+   "type": "administrative",
+   "class": "boundary",
+   "bbox": [
+    "15.4504295",
+    "15.5058567",
+    "73.7874305",
+    "73.8810289"
+   ]
+  }
+ ]
+}
