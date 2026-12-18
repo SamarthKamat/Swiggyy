@@ -11,6 +11,11 @@ services:
     dockerContext: .
     healthCheckPath: /api/health
     autoDeploy: true
+    buildFilter:          # docs, READMEs and workflows don't change the image, so they don't redeploy
+      ignoredPaths:
+        - .github/**
+        - docs/**
+        - "**/*.md"
     envVars:
       # Live mode holds one Swiggy sign-in per server process: never enable it on a shared deployment.
       - key: CAMPUSRUN_LIVE
