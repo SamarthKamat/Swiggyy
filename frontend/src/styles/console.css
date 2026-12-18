@@ -154,3 +154,39 @@ html.cr-static .ins-card { opacity: 1; transform: none; transition: none; }
 @media (max-width: 1100px) { .con-grid, .runs, .why-grid, .ins-grid, .ins-hero, .calc, .ins-two { grid-template-columns: 1fr; } .span2 { grid-column: auto; } .console { padding-left: 20px; padding-right: 20px; } .calib { flex-wrap: wrap; } }
 /* narrow screens: wide tables scroll sideways inside their panel instead of widening the page */
 @media (max-width: 1180px) { .panel > .tbl { display: block; overflow-x: auto; scrollbar-width: thin; } }
+.kpi-t b, .res b, .ins-kpi b, .cb b { white-space: nowrap; }
+@media (max-width: 760px) {
+  .console { padding: calc(var(--nav-h) + 18px) 14px 40px; }
+  .con-head { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 16px; }
+  .con-id { align-items: flex-start; gap: 12px; }
+  .con-art { width: 46px; height: 46px; border-radius: 14px; }
+  .con-id small { font-size: 10.5px; letter-spacing: .1em; }
+  .con-id h1 { font-size: 26px; margin-top: 3px; }
+  .con-sub { display: block; font-size: 13px; line-height: 1.45; }
+  .con-right { flex-direction: row; align-items: center; justify-content: space-between; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi-t { padding: 14px; border-radius: 18px; }
+  .kpi-t b { font-size: 25px; }
+  .kpi-t > span { font-size: 13px; }
+  .panel { padding: 16px 14px; border-radius: 20px; }
+  .pn-h b { font-size: 16px; }
+  .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .res { padding: 12px 13px; }
+  .res b { font-size: 23px; }
+  .why-grid { gap: 10px; }
+  .ins-hero h1 { font-size: 34px; }
+  .ins-kpi { padding: 14px 15px; }
+  .ins-kpi b { font-size: 31px; }
+  .ins-kpi > span { font-size: 12.5px; }
+  .ins-card { padding: 16px 14px; border-radius: 20px; }
+  .ins-card > header { flex-wrap: wrap; row-gap: 6px; }
+  .ins-card h3 { flex: 1 1 210px; }
+  .ins-sec { font-size: 21px; margin-top: 30px; }
+  .ig-row { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+  .calib .cb { flex: 1 1 calc(50% - 6px); }
+  .calib .cb .ic { display: none; }
+  .fc { gap: 6px; height: 180px; }
+  .fc-leg { flex-wrap: wrap; gap: 10px; }
+  .tbl { font-size: 12.5px; }
+  .tbl th, .tbl td { padding-left: 8px; padding-right: 8px; }
+}

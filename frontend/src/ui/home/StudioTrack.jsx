@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createStudio } from '../../three/studio/studio.js';
 import { onScroll, trackProgress, scrollToEl, AUTOMATED } from '../fx.js';
-import { Icon } from '../common.jsx';
+import { Icon, Kicker } from '../common.jsx';
 import { SURVEY, H } from '../../lib/model.js';
 import { glOK } from '../../lib/gl.js';
 import { TourButton } from '../Tour.jsx';
@@ -82,7 +82,7 @@ export function StudioTrack() {
 
         <div className="st-hero" ref={hero}>
           <div className="st-hero-l">
-            <div className="kicker"><span className="kdot" />Swiggy · Food for Thought 2.0 · Team Syntara, GIM Goa</div>
+            <Kicker dot text="Swiggy · Food for Thought 2.0 · Team Syntara, GIM Goa" />
             <h1 className="st-h1">Three runs a day.<br />Every campus in range.</h1>
           </div>
           <div className="st-hero-r">
@@ -99,7 +99,7 @@ export function StudioTrack() {
         </div>
 
         <div className="st-explode-h" ref={explodeHead}>
-          <div className="kicker">The solution · one tiffin, three runs</div>
+          <Kicker text="The solution · one tiffin, three runs" />
           <h2>Built around when students<br />actually eat.</h2>
           <p>Q8 of our survey: when do you order? <b>{H.dinner_or_midnight_pct}%</b> pick dinner or midnight, so demand is predictable enough to batch. Click a tier.</p>
         </div>

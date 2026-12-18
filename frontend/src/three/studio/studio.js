@@ -93,9 +93,13 @@ export function createStudio({ canvas, onFrame = () => {}, onTier = () => {}, lo
     renderer.setSize(st.w, st.h, false); camera.aspect = st.w / st.h;
     camera.fov = st.w / st.h < 1 ? 40 : 28;
     // portrait: lift the scene so the copy at the bottom has clear floor under it
+    // short landscape screens (laptops at 720-860 px) also lift the hero frame a little so the letters clear the copy
+    st.lift0 = st.w / st.h < 1 ? 0 : clamp((880 - st.h) / 880 * 0.26, 0, 0.05);
+    st.liftSet = -1;
     if (st.w / st.h < 1) camera.setViewOffset(st.w, st.h, 0, st.h * 0.13, st.w, st.h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
-    // portrait phones get a wider lens (fov 40): size the word so CAMPUS and RUN both clear the tiffin
+    // the giant CAMPUSRUN letters need a landscape frame to read around the tiffin; portrait phones drop them
+    st.portrait = st.w / st.h < 0.85;
     letters.scale.setScalar(st.w / st.h < 1 ? 0.4 : Math.min(0.9, (st.w / st.h) / 1.82));
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas.parentElement); resize();
@@ -114,8 +118,20 @@ export function createStudio({ canvas, onFrame = () => {}, onTier = () => {}, lo
     const p = st.p;
     st.spx = mix(st.spx, st.px, 1 - Math.pow(0.02, dt)); st.spy = mix(st.spy, st.py, 1 - Math.pow(0.02, dt));
     camAt(p, pos, tgt);
+    if (st.portrait) {
+      // tall screens: pull back while the tiers are apart (they must fit between the heading and the run cards)
+      // and for the ring, and drop the stack below the heading
+      const ex = smooth(0.18, 0.4, p) * (1 - smooth(0.6, 0.7, p)), rg = smooth(0.66, 0.8, p);
+      pos.sub(tgt).multiplyScalar(1 + 0.3 * ex + 0.42 * rg).add(tgt);
+      const lift = 1.05 * ex - 0.35 * rg; pos.y += lift; tgt.y += lift;
+    }
     pos.x += st.spx * 0.55; pos.y += -st.spy * 0.3;
     camera.position.copy(pos); camera.lookAt(tgt);
+    if (st.lift0 > 0) {
+      // the hero lift eases out before the tiers open, so the open stack keeps its headroom under the nav
+      const lift = Math.round(st.h * st.lift0 * (1 - smooth(0.08, 0.22, p)));
+      if (lift !== st.liftSet) { st.liftSet = lift; if (lift > 0) camera.setViewOffset(st.w, st.h, 0, lift, st.w, st.h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+    }
 
     // explode in, then close again before the ring
     const e = smooth(0.2, 0.42, p) * (1 - smooth(0.6, 0.7, p));
@@ -129,7 +145,7 @@ export function createStudio({ canvas, onFrame = () => {}, onTier = () => {}, lo
     // letters sink into the floor as the tiers separate
     const sink = smooth(0.14, 0.32, p);
     letters.userData.letters.forEach((m, i) => { m.position.y = -sink * (2.2 + 0.18 * Math.sin(i * 1.7)) ; m.rotation.x = -sink * 0.25; });
-    letters.visible = sink < 0.999;
+    letters.visible = sink < 0.999 && !st.portrait;
 
     // background: cream studio -> Swiggy orange for the ring
     scene.background.copy(CREAM).lerp(ORANGE, ringK); backdrop.material.color.copy(scene.background);
@@ -145,7 +161,7 @@ export function createStudio({ canvas, onFrame = () => {}, onTier = () => {}, lo
       pr.o.visible = p < 0.2 || ringK > 0.02;
       pr.shadow.visible = pr.o.visible && ringK < 0.98;
     });
-    ring.visible = ringK > 0.01; ring.scale.setScalar(mix(0.6, 1, easeInOut(ringK))); ring.material.opacity = ringK; ring.material.map.offset.x = (t * 0.035) % 1; ring.material.emissiveMap.offset.x = ring.material.map.offset.x;
+    ring.visible = ringK > 0.01; ring.scale.setScalar(mix(0.6, 1, easeInOut(ringK))); ring.material.opacity = ringK; ring.userData.back.material.opacity = 0.2 * ringK; ring.material.map.offset.x = (t * 0.035) % 1; ring.material.emissiveMap.offset.x = ring.material.map.offset.x;
 
     renderer.render(scene, camera);
 

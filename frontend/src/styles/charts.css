@@ -25,3 +25,13 @@
 .line .ax { font-family: var(--cr-font-ui); font-size: 11px; fill: var(--cr-faint); font-variant-numeric: tabular-nums; }
 .line .ax-t { font-family: var(--cr-font-ui); font-size: 11.5px; font-weight: 600; fill: var(--cr-muted); }
 .line .mk { font-family: var(--cr-font-ui); font-size: 12px; font-weight: 800; }
+/* phones: label and value on one line, the bar full width underneath */
+@media (max-width: 760px) {
+  .hbars { gap: 12px; }
+  .hb { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; font-size: 13px; }
+  .hb-l { grid-column: 1; grid-row: 1; }
+  .hb-v { grid-column: 2; grid-row: 1; }
+  .hb-t { grid-column: 1 / -1; grid-row: 2; height: 10px; }
+}
+.wf-rows .wf-l { font-size: 12px; }
+.wf-rows .wf-v { font-size: 12.5px; }

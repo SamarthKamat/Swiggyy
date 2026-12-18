@@ -65,6 +65,7 @@
 .p3d-legend { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 14px; padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .p3d-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .p3d-legend i { width: 9px; height: 9px; border-radius: 50%; }
+@media (max-width: 760px) { .p3d-cap { top: 10px; left: 10px; right: 10px; padding: 10px 13px; } .p3d-legend { left: 10px; bottom: 24px; gap: 10px; padding: 7px 11px; font-size: 11px; } }
 .p3d-moved { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: var(--cr-muted); background: radial-gradient(60% 50% at 50% 45%, rgba(255, 82, 0, .08), transparent), #fff; }
 .p3d-moved .ic { color: var(--cr-orange); }
 .p3d-moved b { font-size: 17px; color: var(--cr-ink); }

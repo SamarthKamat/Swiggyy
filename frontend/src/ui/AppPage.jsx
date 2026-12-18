@@ -80,8 +80,8 @@ function Panel3D() {
   return (
     <div className="p3d">
       <WorldHost mode={run.progress > 0.02 && run.progress < 1 ? 'track' : 'overview'} className="panel-world" />
-      <div className="p3d-cap glass-dark"><b>Live 3D · Mapusa Run Hub → GIM</b><small>≈30 km · one EV van · 6:00, 8:30 and 11:45 PM runs</small></div>
-      <div className="p3d-legend glass-dark"><span><i style={{ background: '#FF5200' }} />Run Hub &amp; route</span><span><i style={{ background: '#3DDC97' }} />GIM campus</span><span><i style={{ background: '#FFB27A' }} />OTP shelf</span></div>
+      <div className="p3d-cap glass-dark" data-geo-block><b>Live 3D · Mapusa Run Hub → GIM</b><small>≈30 km · one EV van · 6:00, 8:30 and 11:45 PM runs</small></div>
+      <div className="p3d-legend glass-dark" data-geo-block><span><i style={{ background: '#FF5200' }} />Run Hub &amp; route</span><span><i style={{ background: '#3DDC97' }} />GIM campus</span><span><i style={{ background: '#FFB27A' }} />OTP shelf</span></div>
     </div>
   );
 }

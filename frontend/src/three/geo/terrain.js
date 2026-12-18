@@ -153,7 +153,7 @@ function createTerrain() {
   const canvas = document.createElement('canvas'); canvas.className = 'geo-canvas'; root.append(canvas);
   const overlay = document.createElement('div'); overlay.className = 'geo-overlay'; root.append(overlay);
   const attrib = document.createElement('div'); attrib.className = 'geo-attrib';
-  attrib.innerHTML = `Imagery: Sentinel-2 cloudless 2023 by EOX (Copernicus data) · Elevation: AWS Terrain Tiles · Roads: © OpenStreetMap contributors`;
+  attrib.innerHTML = `<span class="ga-long">Imagery: Sentinel-2 cloudless 2023 by EOX (Copernicus data) · Elevation: AWS Terrain Tiles · Roads: © OpenStreetMap contributors</span><span class="ga-short">Imagery © EOX Sentinel-2 (Copernicus) · Terrain © AWS · © OpenStreetMap</span>`;
   root.append(attrib);
 
   let renderer, scene, camera, controls, sky, sun, hemi, water, van, vanGlow, route, routeDone, routeGlow, gimGlow, hubGlow, g3 = null;
@@ -239,6 +239,10 @@ function createTerrain() {
     overlay.append(chip); const mid = routeAt(0.5).p.clone(); labelEls.push({ el: chip, L: { cls: 'chip' }, pos: mid.setY(mid.y + 0.05) });
     const ringLbl = document.createElement('div'); ringLbl.className = 'geo-label ringlbl'; ringLbl.innerHTML = '<div class="tag"><b>On-demand delivery radius</b></div>';
     overlay.append(ringLbl); labelEls.push({ el: ringLbl, L: { cls: 'ringlbl' }, pos: new THREE.Vector3(P.hub.x + 6.4, 0.08, P.hub.z - 6.4), ring: true });
+    // declutter order: the hub and the campus always win, towns and the sea give way
+    const PRI = { hub: 0, gim: 1, chip: 2, ringlbl: 3, town: 4, water: 5 };
+    labelEls.sort((a, b) => (PRI[a.L.cls] ?? 9) - (PRI[b.L.cls] ?? 9));
+    for (const l of labelEls) { l.tag = l.el.querySelector('.tag') || l.el.querySelector('b'); l.k = 0; l.dx = 0; l.sz = null; }
 
     controls = new OrbitControls(camera, canvas); controls.enabled = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
     controls.minDistance = 0.8; controls.maxDistance = 90; controls.maxPolarAngle = Math.PI * 0.47; controls.screenSpacePanning = false;
@@ -264,6 +268,8 @@ function createTerrain() {
     if (!renderer) return;
     renderer.setSize(st.w, st.h, false); camera.aspect = st.w / st.h; camera.updateProjectionMatrix();
     for (const l of [route, routeDone, routeGlow]) l && l.material.resolution.set(st.w, st.h);
+    for (const l of labelEls) l.sz = null;
+    st.blk = null;
   }
 
   // ---------- camera choreography ----------
@@ -315,7 +321,7 @@ function createTerrain() {
     if (g3) g3.update();
     if (userActive) { controls.update(); }
     else {
-      const k = st.snap ? 1 : 1 - Math.pow(0.004, dt); st.snap = false;
+      const k = st.snap ? 1 : 1 - Math.pow(0.004, dt); st.labelSnap = st.snap; st.snap = false;
       camPos.lerp(wantPos, k); camTgt.lerp(wantTgt, k); camera.position.copy(camPos); camera.lookAt(camTgt); controls.target.copy(camTgt);
     }
 
@@ -331,15 +337,45 @@ function createTerrain() {
 
     renderer.render(scene, camera);
 
-    // labels follow their ground points
-    for (const { el, L, pos, ring } of labelEls) {
+    // labels follow their ground points. Reads first (panel rects, tag sizes), then writes, so there is one layout.
+    // A label fades out when its tag would hit a higher-priority tag, a panel laid over the map ([data-geo-block])
+    // or the top/bottom edge; at the side edges the tag slides inward along its stem instead of being cut.
+    st.blkN = (st.blkN || 0) + 1;
+    if (!st.blk || st.blkN % 6 === 0) {
+      const rr = root.getBoundingClientRect(); const blk = [];
+      const scope = st.host && st.host.parentElement;
+      const els = scope ? [...scope.querySelectorAll('[data-geo-block]'), attrib] : [attrib];
+      for (const b of els) { const r = b.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== 'hidden') blk.push([r.left - rr.left, r.top - rr.top, r.right - rr.left, r.bottom - rr.top]); }
+      st.blk = blk;
+    }
+    const placed = [], hit = (a, b, pad) => a[0] < b[2] + pad && a[2] > b[0] - pad && a[1] < b[3] + pad && a[3] > b[1] - pad;
+    const ease = st.labelSnap ? 1 : 1 - Math.pow(0.002, dt); st.labelSnap = false;
+    for (const l of labelEls) {
+      const { el, L, pos, ring, tag } = l;
       v.copy(pos).project(camera);
       const on = v.z < 1 && Math.abs(v.x) < 1.15 && Math.abs(v.y) < 1.15;
       const d = camera.position.distanceTo(pos);
       let o = on ? clamp(1.4 - d / 70) : 0;
       if (ring) o *= radiusK; if (L.cls === 'chip') o *= st.mode === 'story' ? smooth(0.28, 0.34, st.story) * (1 - smooth(0.6, 0.7, st.story)) : 0.9;
-      el.style.opacity = o.toFixed(3);
-      if (o > 0.01) el.style.transform = `translate3d(${((v.x * 0.5 + 0.5) * st.w).toFixed(1)}px, ${((-v.y * 0.5 + 0.5) * st.h).toFixed(1)}px, 0)`;
+      const x = (v.x * 0.5 + 0.5) * st.w, y = (-v.y * 0.5 + 0.5) * st.h;
+      let want = o > 0.01 ? 1 : 0, dx = l.dx;
+      if (want && tag) {
+        if (!l.sz) { const stem = el.querySelector('i'); l.sz = [tag.offsetWidth, tag.offsetHeight, stem ? stem.offsetHeight : 0]; }
+        const [tw, th, sh] = l.sz; const centred = !sh;
+        dx = Math.max(0, 8 - (x - tw / 2)) + Math.min(0, st.w - 8 - (x + tw / 2));
+        const top = centred ? y - th / 2 : y - sh - th;
+        const r = [x - tw / 2 + dx, top, x + tw / 2 + dx, top + th];
+        if (r[1] < 6 || r[3] > st.h - 6) want = 0;
+        else if (placed.some((q) => hit(r, q, 6)) || st.blk.some((q) => hit(r, q, 4))) want = 0;
+        if (want) placed.push(r);
+      }
+      l.k += (want - l.k) * ease;
+      const op = o * l.k;
+      el.style.opacity = op.toFixed(3);
+      if (op > 0.01) {
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        if (tag && Math.abs(dx - l.dx) > 0.5) { tag.style.marginLeft = `${dx.toFixed(1)}px`; l.dx = dx; }
+      }
     }
   }
 

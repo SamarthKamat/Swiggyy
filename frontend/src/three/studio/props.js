@@ -60,10 +60,16 @@ export function buildChilli(len = 0.62, bend = 0.5) {
 }
 
 /** the rotating band of copy around the tiffin (the ring section) */
+// The text band around the floating tiffin. The near half reads normally; the far half (seen from inside, mirrored)
+// is drawn faint, so the two layers of lettering never fight where they cross.
 export function buildRing(text, radius = 2.55, height = 0.62) {
   const map = ringTextTexture(text);
-  const mat = new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.35, metalness: 0, emissive: new THREE.Color(0xffffff), emissiveMap: map, emissiveIntensity: 0.55 });
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 160, 1, true), mat);
+  const geo = new THREE.CylinderGeometry(radius, radius, height, 160, 1, true);
+  const mat = new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.35, side: THREE.FrontSide, roughness: 0.35, metalness: 0, emissive: new THREE.Color(0xffffff), emissiveMap: map, emissiveIntensity: 0.55 });
+  const m = new THREE.Mesh(geo, mat);
+  const backMat = new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.02, side: THREE.BackSide, opacity: 0.2, depthWrite: false });
+  const back = new THREE.Mesh(geo, backMat); back.renderOrder = 1;
+  m.add(back); m.userData.back = back;
   m.renderOrder = 2; return m;
 }
 export { rand };

@@ -38,6 +38,10 @@
 .geo-label.chip .tag, .geo-label.ringlbl .tag { bottom: 0; transform: translate(-50%, 50%); }
 .geo-label.ringlbl .tag { background: rgba(255, 82, 0, .18); box-shadow: inset 0 0 0 1px rgba(255, 140, 80, .6); }
 .geo-attrib { position: absolute; right: 10px; bottom: 6px; font: 500 10px/1.3 var(--cr-font-ui); color: rgba(255, 255, 255, .72); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); pointer-events: none; z-index: 5; text-align: right; max-width: 70%; }
+.geo-attrib .ga-short { display: none; }
+/* narrow map views (phones, the app's side panel): the short credit line, kept to one line */
+.geo-root { container-type: size; }
+@container (max-width: 620px) { .geo-attrib { max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; } .geo-attrib .ga-long { display: none; } .geo-attrib .ga-short { display: inline; } }
 .phone-world .geo-label .tag { padding: 5px 8px; font-size: 11px; } .phone-world .geo-label .tag small { font-size: 9.5px; } .phone-world .geo-label i { height: 28px; } .phone-world .geo-label .tag { bottom: 28px; }
 .phone-world .geo-attrib { font-size: 8px; } .phone-world .geo-label.water b { font-size: 14px; }
 

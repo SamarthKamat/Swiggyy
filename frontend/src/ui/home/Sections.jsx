@@ -4,7 +4,7 @@ import { Fragment } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { MODEL, SURVEY, H, contributionAtFill, scenario } from '../../lib/model.js';
 import { num } from '../../lib/format.js';
-import { Icon, Mark, CountUp, useInView } from '../common.jsx';
+import { Icon, Mark, CountUp, useInView, Kicker } from '../common.jsx';
 import { Waterfall, DotMatrix } from '../charts.jsx';
 import { RESTAURANTS } from '../../data/goa.js';
 import { cover, photoCredits } from '../../lib/photos.js';
@@ -29,7 +29,7 @@ export function Features() {
     <section className="sx sx-orange" id="features" data-nav="orange">
       <div className="wrap">
         <div className="sx-head">
-          <div className="kicker light rv">Swiggy CampusRun · built from 173 survey answers</div>
+          <Kicker className="light rv" text={`Swiggy CampusRun · built from ${SURVEY.n} survey answers`} />
           <Words text="Six things students asked for. One van." className="sx-h light" />
         </div>
         <div className="feat-grid">
@@ -57,7 +57,7 @@ function RunMenu() {
   return (
     <div className="menu-wrap">
       <div className="wrap menu-head">
-        <div><div className="kicker light">Tonight on the Dinner Run · order by 7:45 PM</div><h3 className="menu-h">Mapusa's kitchens, delivered to the GIM gate at 8:30.</h3></div>
+        <div><Kicker className="light" text="Tonight on the Dinner Run · order by 7:45 PM" /><h3 className="menu-h">Mapusa's kitchens, delivered to the GIM gate at 8:30.</h3></div>
         <div className="menu-nav"><button className="round" aria-label="Scroll left" onClick={() => rail.current.scrollBy({ left: -420, behavior: 'smooth' })}><Icon name="arrow-left" size={18} /></button><button className="round" aria-label="Scroll right" onClick={() => rail.current.scrollBy({ left: 420, behavior: 'smooth' })}><Icon name="arrow-right" size={18} /></button></div>
       </div>
       <div className="menu-rail" ref={rail} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-cursor="Drag" data-lenis-prevent-horizontal>
@@ -89,7 +89,7 @@ export function Problem() {
     <section className="sx sx-paper" id="problem" ref={ref} data-nav="light">
       <div className="wrap two">
         <div>
-          <div className="kicker rv">Primary research · {SURVEY.n} GIM students · 26–27 Nov 2026</div>
+          <Kicker className="rv" text={`Primary research · ${SURVEY.n} GIM students · 26–27 Nov 2026`} />
           <Words text="The demand is real. The delivery isn't." className="sx-h" />
           <div className="mega"><CountUp to={H.failed_or_abandoned_pct} d={1} start={v} ms={1800} suffix="%" /></div>
           <p className="lead rv">tried to order food to campus and <b>failed or abandoned</b>. GIM sits ≈30 km from Mapusa's restaurants and {H.hostel_pct}% of students live on campus.</p>
@@ -140,7 +140,7 @@ export function CaptainMCP() {
     <section className="sx sx-ink" id="mcp" ref={ref} data-nav="dark">
       <div className="wrap two">
         <div>
-          <div className="kicker light rv">Run Captain · built on Swiggy MCP</div>
+          <Kicker className="light rv" text="Run Captain · built on Swiggy MCP" />
           <Words text="An AI planner that orders with Swiggy's own tools." className="sx-h light" />
           <p className="lead light rv">Run Captain turns "Dinner for 4 under ₹900, 1 non-veg" into one budget-fit cart with a per-person UPI split. It calls the same Food and Instamart MCP tools any assistant can call, so students can also use it in ChatGPT or Claude.</p>
           <div className="srv-grid rv">{Object.entries(SRV).map(([k, [l, c, n]]) => <div className="srv" style={{ '--c': c }}><b>{l}</b><span>{n} tools</span>{k === 'campusrun' && <em>proposed</em>}</div>)}</div>
@@ -164,7 +164,7 @@ export function Impact() {
   const c = contributionAtFill(fill); const be = B.breakeven_carts_per_run;
   const runsYear = scenario().runsWeek * MODEL.assumptions.academic_weeks;
   const steps = [
-    ...Object.entries(B.revenue).map(([k, x]) => ({ label: k.split(' (')[0].replace('Restaurant ', '').replace('Run Menu featured listings', 'Listings').replace('Instamart attach margin', 'Instamart'), v: x, kind: 'rev' })),
+    ...Object.entries(B.revenue).map(([k, x]) => ({ label: k.split(' (')[0].replace('Restaurant commission', 'Commission').replace('Run Menu featured listings', 'Listings').replace('Instamart attach margin', 'Instamart'), v: x, kind: 'rev' })),
     { label: 'Revenue', v: B.rev_total, kind: 'total' },
     ...Object.entries(B.cost).map(([k, x]) => ({ label: k.split(' (')[0].replace('First-mile hub consolidation', 'First mile').replace('Line-haul EV run', 'EV run').replace('Support, refunds, promos', 'Support'), v: x, kind: 'cost' })),
     { label: 'Contribution', v: B.contribution_per_cart, kind: 'total', last: true },
@@ -228,9 +228,10 @@ export function Pilot() {
         <div className="gantt rv">
           <div className="g-setup"><b>Weeks 1–3 · Setup</b><small>GIM MoU, shelf install, 15 Run-Ready kitchens, EV partner, slot rule in dispatch</small></div>
           {wk.map((w, i) => (
-            <div className="g-wk"><div className="g-bar"><i className={w.contribution < 0 ? 'neg' : ''} style={{ height: v ? `${(Math.abs(w.contribution) / mx) * 100}%` : 0, transitionDelay: `${i * 80}ms` }} /></div><b>W{w.week + 3}</b><small>{w.carts_per_run.toFixed(0)} carts/run</small></div>
+            <div className="g-wk"><div className="g-bar"><i className={w.contribution < 0 ? 'neg' : ''} style={{ height: v ? `${(Math.abs(w.contribution) / mx) * 100}%` : 0, transitionDelay: `${i * 80}ms` }} /></div><b>W{w.week + 3}</b><small>{w.carts_per_run.toFixed(0)}<span className="g-u"> carts/run</span></small></div>
           ))}
         </div>
+        <p className="g-cap">Bar: contribution that week · number: carts per run</p>
         <div className="pilot-row">
           <div className="card rv">
             <div className="card-t">Budget <small>8-week contribution ₹{(MODEL.pilot_contribution_8w / 1e5).toFixed(2)} L → net cost ₹{((tot - MODEL.pilot_contribution_8w) / 1e5).toFixed(2)} L</small></div>

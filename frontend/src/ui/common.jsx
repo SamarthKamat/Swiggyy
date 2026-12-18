@@ -31,6 +31,11 @@ export function Lockup({ size = 30, dark = false, compact = false }) {
   );
 }
 
+// Kicker: small caps line split at ' · '; each segment stays on one line so phones break between segments.
+export function Kicker({ text, dot = false, className: cls = '', ...rest }) {
+  const parts = String(text).split(' · ');
+  return <div className={`kicker ${cls}`} {...rest}>{dot && <span className="kdot" />}<span className="ktx">{parts.map((p, i) => <Fragment key={i}><span className="kseg">{p}{i < parts.length - 1 ? ' ·' : ''}</span>{i < parts.length - 1 ? ' ' : ''}</Fragment>)}</span></div>;
+}
 export const Money = ({ v, d = 0, strike = false, className: cls = '' }) => <span className={`num ${strike ? 'strike' : ''} ${cls}`}>{inr(v, d)}</span>;
 export const Veg = ({ veg = true, size = 14 }) => <span className={`vegmark ${veg ? 'veg' : 'nonveg'}`} style={{ width: size, height: size }} title={veg ? 'Veg' : 'Non-veg'}><i /></span>;
 export function Avatar({ m, size = 34, ring = false }) {
