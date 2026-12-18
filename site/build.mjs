@@ -27,7 +27,7 @@ const opts = {
   bundle: true, format: 'iife', outdir: dist, minify: !watch && !dev, sourcemap: watch ? 'inline' : false,
   target: ['chrome110', 'safari16', 'firefox115'],
   jsx: 'transform', jsxFactory: 'h', jsxFragment: 'Fragment',
-  loader: { '.ttf': 'dataurl', '.svg': 'text', '.json': 'json', '.woff2': 'dataurl', '.webp': 'dataurl', '.jpg': 'dataurl', '.bin': 'binary' },
+  loader: { '.ttf': 'dataurl', '.svg': 'text', '.json': 'json', '.woff2': 'dataurl', '.webp': 'dataurl', '.jpg': 'dataurl', '.bin': 'binary', '.webm': 'dataurl' },
   define: { 'import.meta.url': '"https://localhost/"', 'process.env.NODE_ENV': '"production"', __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   legalComments: 'none', logLevel: 'info',
 };

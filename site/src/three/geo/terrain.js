@@ -13,6 +13,8 @@ import satInnerUrl from '../../assets/geo/sat_inner.webp';
 import satOuterUrl from '../../assets/geo/sat_outer.webp';
 import demBin from '../../assets/geo/dem.bin';
 import { createGoogleTiles } from './google3d.js';
+import mapPosterUrl from '../../assets/posters/map.webp';
+import { glOK, glFailed } from '../../lib/gl.js';
 
 export const GEO = geo;
 export const LAT0 = 15.575, LON0 = 73.92, EXAG = 1.3;
@@ -161,9 +163,21 @@ function createTerrain() {
   const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), wantPos = new THREE.Vector3(), wantTgt = new THREE.Vector3(), v = new THREE.Vector3();
   const labelEls = [];
 
+  // No WebGL: show a still render of this same scene (the route, the delivery radius and the labels), slowly drifting.
+  function fallback(err) {
+    if (err) console.warn('3D map unavailable, showing a still render', err);
+    glFailed(); st.failed = true; renderer = null;
+    root.classList.add('geo-static'); canvas.remove(); overlay.remove();
+    const img = document.createElement('div'); img.className = 'geo-still'; img.style.backgroundImage = `url(${mapPosterUrl})`;
+    const note = document.createElement('div'); note.className = 'geo-note'; note.textContent = 'Still image · 3D needs WebGL, which this browser has turned off';
+    root.prepend(img); root.append(note);
+    st.ready = Promise.resolve(); return st.ready;
+  }
   function init() {
     if (st.ready) return st.ready;
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
+    if (!glOK()) return fallback();
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: false }); }
+    catch (e) { return fallback(e); }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6)); renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.66;
     scene = new THREE.Scene();
@@ -339,7 +353,7 @@ function createTerrain() {
     setStory(p) { st.story = clamp(p); },
     setRunProgress(p) { st.run = clamp(p); },
     setRadius(k) { st.radiusK = clamp(k); },
-    setExplore(on) { st.explore = !!on; if (on) { controls.target.copy(camTgt); } },
+    setExplore(on) { st.explore = !!on && !st.failed; if (st.explore && controls) { controls.target.copy(camTgt); } },
     snap() { st.snap = true; },
     reset() { st.run = 0; st.story = 0; st.snap = true; },
     openCubby() {}, closeCubby() {},
@@ -350,12 +364,13 @@ function createTerrain() {
       lands.forEach((m) => { m.visible = true; }); attrib.innerHTML = BASE_ATTRIB; root.classList.remove('google');
       if (!key) return;
       await init();
+      if (st.failed) throw new Error('3D tiles need WebGL, which this browser has turned off');
       const g = createGoogleTiles({ key, lat: LAT0, lon: LON0, camera, renderer, onAttribution: (a) => { attrib.innerHTML = `<b>Google</b> · Map data ${a ? a.replace(/[<>]/g, '') : '©Google'} · Roads: © OpenStreetMap contributors`; } });
       g3 = g; scene.add(g.group);
       try { await g.ready; } catch (e) { if (g3 === g) { scene.remove(g.group); g.dispose(); g3 = null; } throw e; }
       if (g3 === g) { lands.forEach((m) => { m.visible = false; }); root.classList.add('google'); }
     },
-    get camera() { return camera; }, get renderer() { return renderer; },
+    get camera() { return camera; }, get renderer() { return renderer; }, get failed() { return !!st.failed; },
   };
 }
 

@@ -5,6 +5,7 @@ import { useStore } from '../lib/store.js';
 import { ui } from '../state.js';
 import { mcpState } from '../mcp/index.js';
 import { Lockup, Icon } from './common.jsx';
+import { TourButton } from './Tour.jsx';
 
 const LINKS = [['/', 'Story', 'nav-home'], ['/app', 'Prototype', 'nav-app'], ['/partner', 'Restaurant partner', 'nav-partner'], ['/ops', 'Ops & economics', 'nav-ops'], ['/insights', 'Survey insights', 'nav-insights']];
 export function Nav() {
@@ -22,7 +23,8 @@ export function Nav() {
         {LINKS.map(([to, label, id]) => <a href={`#${to}`} data-demo={id} class={route === to ? 'on' : ''}>{label}</a>)}
       </div>
       <div class="nav-right">
-        <span class={`nav-badge ${mode}`} title="All restaurants, products, people and events are fictional"><i class="dot" />Concept prototype · {mode === 'live' ? 'Live Swiggy MCP' : 'Simulated Swiggy MCP'}</span>
+        <span class={`nav-badge ${mode}`} title="All restaurants, products, people and events are fictional"><i class="dot" /><span class="nb-long">Concept prototype · </span>{mode === 'live' ? 'Live Swiggy MCP' : 'Simulated Swiggy MCP'}</span>
+        <TourButton />
         {route !== '/app' && <a class="btn sm primary" href="#/app" data-demo="nav-try">Open the app <Icon name="arrow-right" size={14} /></a>}
       </div>
     </nav>

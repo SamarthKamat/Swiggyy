@@ -9,7 +9,9 @@
     "single": "node scripts/single_html.mjs",
     "serve": "node server/server.mjs",
     "test": "node server/test.mjs",
-    "qa": "node qa/shoot.mjs"
+    "qa": "node qa/shoot.mjs",
+    "qa:tour": "node qa/tour.mjs",
+    "qa:devices": "node qa/devices.mjs"
   },
   "devDependencies": {
     "3d-tiles-renderer": "^0.5.5",

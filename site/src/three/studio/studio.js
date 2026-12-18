@@ -95,7 +95,8 @@ export function createStudio({ canvas, onFrame = () => {}, onTier = () => {}, lo
     // portrait: lift the scene so the copy at the bottom has clear floor under it
     if (st.w / st.h < 1) camera.setViewOffset(st.w, st.h, 0, st.h * 0.13, st.w, st.h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
-    letters.scale.setScalar(Math.min(0.9, (st.w / st.h) / 1.82));
+    // portrait phones get a wider lens (fov 40): size the word so CAMPUS and RUN both clear the tiffin
+    letters.scale.setScalar(st.w / st.h < 1 ? 0.4 : Math.min(0.9, (st.w / st.h) / 1.82));
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas.parentElement); resize();
 

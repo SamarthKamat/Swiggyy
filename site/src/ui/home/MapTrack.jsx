@@ -8,6 +8,7 @@ import { Icon } from '../common.jsx';
 import { ensureWorld } from '../WorldHost.jsx';
 import { GEO, ROUTE_KM } from '../../three/geo/terrain.js';
 import { googleKey, GoogleKeyDialog, gmapsDirUrl, gmapsEmbedUrl } from './google.jsx';
+import { glOK } from '../../lib/gl.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -85,7 +86,7 @@ export function MapTrack() {
           <div class="seg" role="tablist" aria-label="Map source">
             {[['terrain', 'Real terrain 3D'], ['gmaps', 'Google Maps'], ['g3d', 'Google 3D']].map(([k, l]) => <button role="tab" aria-selected={view === k} class={view === k ? 'on' : ''} onClick={() => pickView(k)} data-demo={`map-${k}`}>{l}</button>)}
           </div>
-          <button class={`chip-btn ${explore ? 'on' : ''}`} onClick={() => setExplore(!explore)} disabled={view === 'gmaps'} data-demo="map-explore"><Icon name={explore ? 'x' : 'move-3d'} size={15} />{explore ? 'Back to story' : 'Explore freely'}</button>
+          <button class={`chip-btn ${explore ? 'on' : ''}`} onClick={() => setExplore(!explore)} disabled={view === 'gmaps' || !glOK()} title={glOK() ? undefined : 'Needs WebGL'} data-demo="map-explore"><Icon name={explore ? 'x' : 'move-3d'} size={15} />{explore ? 'Back to story' : 'Explore freely'}</button>
           <a class="chip-btn" href={gmapsDirUrl()} target="_blank" rel="noopener"><Icon name="external-link" size={15} />Open in Google Maps</a>
           {g3d.state !== 'off' && <div class={`mp-g3d ${g3d.state}`}>{g3d.state === 'loading' ? g3d.msg : g3d.state === 'error' ? `Google 3D Tiles unavailable: ${g3d.msg}` : 'Google Photorealistic 3D Tiles · your key'}</div>}
         </div>

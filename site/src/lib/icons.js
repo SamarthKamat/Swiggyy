@@ -1,5 +1,11 @@
 // Lucide icons (ISC) inlined at build time
 import i_move3d from 'lucide-static/icons/move-3d.svg';
+import i_skipForward from 'lucide-static/icons/skip-forward.svg';
+import i_volume2 from 'lucide-static/icons/volume-2.svg';
+import i_volumeX from 'lucide-static/icons/volume-x.svg';
+import i_maximize from 'lucide-static/icons/maximize.svg';
+import i_minimize from 'lucide-static/icons/minimize.svg';
+import i_captions from 'lucide-static/icons/captions.svg';
 import i_arrowDown from 'lucide-static/icons/arrow-down.svg';
 import i_hand from 'lucide-static/icons/hand.svg';
 import i_image from 'lucide-static/icons/image.svg';
@@ -260,6 +266,12 @@ export const ICONS = {
   'thumbs-up': i_thumbsUp,
   'message-square-text': i_messageSquareText,
   'wand-sparkles': i_wandSparkles,
+  'skip-forward': i_skipForward,
+  'volume-2': i_volume2,
+  'volume-x': i_volumeX,
+  'maximize': i_maximize,
+  'minimize': i_minimize,
+  'captions': i_captions,
 };
 const cache = new Map();
 /** returns inner SVG markup (paths) for an icon name */

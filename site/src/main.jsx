@@ -13,6 +13,7 @@ import { Partner } from './ui/Partner.jsx';
 import { Ops } from './ui/Ops.jsx';
 import { Insights } from './ui/Insights.jsx';
 import { installCR } from './demo.js';
+import { TourLayer } from './ui/Tour.jsx';
 
 const PAGES = { '/': Microsite, '/app': AppPage, '/partner': Partner, '/ops': Ops, '/insights': Insights };
 const parse = () => { const p = (location.hash || '#/').replace(/^#/, '').split('?')[0] || '/'; return PAGES[p] ? p : '/'; };
@@ -29,6 +30,7 @@ function App() {
     <div class={`shell r-${route === '/' ? 'home' : route.slice(1)}`}>
       <Nav />
       <div class="page" key={route}><Page /></div>
+      <TourLayer />
     </div>
   );
 }

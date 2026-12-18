@@ -9,7 +9,7 @@
 **Team Syntara** (Samarth & Yogendra) · Goa Institute of Management<br>
 Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India's college students?*
 
-[**⬇ Download the website**](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw) &nbsp;·&nbsp; [**▶ Prototype walkthrough**](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) &nbsp;·&nbsp; [**▶ Presentation video**](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) &nbsp;·&nbsp; [**Full strategy deck**](https://drive.google.com/drive/folders/15tnh7estFloKhxtIPgc-VBCaIqAJ7jZW)
+[**⬇ Download the website**](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw) (then press **▶ Guided demo** for a 3-minute narrated tour) &nbsp;·&nbsp; [**▶ Prototype walkthrough**](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) &nbsp;·&nbsp; [**▶ Presentation video**](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) &nbsp;·&nbsp; [**Full strategy deck**](https://drive.google.com/drive/folders/15tnh7estFloKhxtIPgc-VBCaIqAJ7jZW)
 
 </div>
 
@@ -20,7 +20,7 @@ Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India'
 1. [Everything in one place](#everything-in-one-place)
 2. [The idea in 30 seconds](#the-idea-in-30-seconds)
 3. [Business case](#business-case): [insight](#1-campus-insight) · [solution](#2-proposed-solution) · [journey](#3-user-journey-and-experience) · [impact](#4-business-impact) · [execution](#5-execution-plan)
-4. [The prototype](#the-prototype)
+4. [The prototype](#the-prototype): [guided demo](#guided-demo) · [works on any device](#works-on-any-device)
 5. [Run it](#run-it)
 6. [Run Captain on Swiggy MCP](#run-captain-on-swiggy-mcp)
 7. [Primary research](#primary-research)
@@ -31,7 +31,7 @@ Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India'
 
 | What | Where |
 | --- | --- |
-| **Working website**: the whole site in one file, works offline | [`CampusRun_Website.html`](CampusRun_Website.html) in this repo, or a [one-click download](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw). Open it in Chrome or Edge. |
+| **Working website**: the whole site in one file, works offline, with a built-in 3-minute narrated guided demo | [`CampusRun_Website.html`](CampusRun_Website.html) in this repo, or a [one-click download](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw). Open it in Chrome or Edge. |
 | **Website source code** | [`site/`](site): Preact, three.js and esbuild, plus a mock and live Swiggy MCP server |
 | **Prototype walkthrough video** | [Google Drive, folder 2](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) |
 | **Presentation video** | [Google Drive, folder 1](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) |
@@ -138,6 +138,39 @@ The last slide carries two QR codes: one downloads this website, and the other o
 | `#/ops` Ops and economics | Control tower and unit-economics calculator |
 | `#/insights` Survey insights | Primary research with 173 GIM students |
 
+### Guided demo
+
+Press **▶ Guided demo** on the first screen or in the top bar. A 3-minute narrated tour then drives the real prototype from start to finish:
+
+1. The 3D tiffin opens into three runs.
+2. The Dinner Run plays out on the real map of North Goa.
+3. All 10 app screens run with live MCP calls: Run Captain, Wing Pod, Instamart, checkout, the live run, the OTP shelf and Weekend Out.
+4. Then the restaurant partner console, the ops calculator and the survey.
+
+On the prototype page, the demo docks beside the phone as a presenter panel with chapters and captions.
+
+| Key | Action |
+| --- | --- |
+| Space | Pause or resume |
+| → | Skip to the next part |
+| Esc | Stop and explore yourself |
+| M | Mute |
+
+<img src="docs/images/website/guided-demo.jpg" alt="The guided demo docked beside the phone: chapters, captions and controls" width="100%">
+
+The voice is the same as in the walkthrough video, about 0.5 MB of Opus audio inside the file, played through Web Audio. One audio clock drives both the voice and the on-screen steps, so Pause freezes them together. Without sound, the demo runs with captions only.
+
+### Works on any device
+
+- **No WebGL.** Some locked-down college laptops have WebGL turned off. On those, the 3D tiffin and the 3D map switch to still renders of the same scenes, and everything else works as normal. Add `?nogl` to the address (for example `#/app?nogl`) to see this.
+- **Phones.** The app fills the screen like a real app. The 10-step journey becomes a swipeable strip, and the Live 3D, Inspector and Why panels sit below it.
+- **Tested** with `npm run qa:devices` on:
+  - laptops at 1366×768 and 1280×720;
+  - a 1024×768 tablet;
+  - a Pixel 7;
+  - a browser with WebGL blocked;
+  - a CPU slowed down 4×.
+
 **One Dinner Run in the student app**
 
 <table>
@@ -178,6 +211,9 @@ cd site
 npm install
 npm run build     # site/dist: opens straight from file://
 npm test          # mock Swiggy MCP server, live-mode proxy and every app flow
+npm run qa        # Playwright screenshots of every route and app screen (fails on any console error)
+npm run qa:tour   # plays the whole guided demo; fails unless all 15 parts finish with 0 errors
+npm run qa:devices  # laptops, tablet, phone, WebGL blocked, slow CPU
 npm run single    # site/CampusRun_Website.html: the single-file build
 ```
 
@@ -226,6 +262,7 @@ The recorded walkthrough made **41 MCP tool calls with 0 errors**: Food 20, Inst
 - **Dish photos:** Wikimedia Commons, each under its own CC licence (authors in `site/src/assets/photos/photos.json`). Studio lighting: a Poly Haven HDRI (CC0).
 - **Libraries:** three.js, Preact, Lenis and esbuild (MIT), 3d-tiles-renderer (Apache-2.0) and Lucide icons (ISC).
 - **Fonts:** Bricolage Grotesque, Plus Jakarta Sans and JetBrains Mono (OFL).
+- **Narration:** Kokoro-82M text-to-speech (Apache-2.0), voice `af_heart`, for the videos and the guided demo.
 - **Sources:** [Swiggy Builders MCP docs](https://mcp.swiggy.com/builders/docs/) and Swiggy's press release on [ordering inside ChatGPT and Claude](https://www.swiggy.com/corporate/press-release/swiggy-now-lets-you-order-food-dineout-and-shop-on-instamart-directly-inside-chatgpt-and-claude/).
 
 ---

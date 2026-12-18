@@ -45,11 +45,23 @@ function StatusBar({ dark }) {
     </div>
   );
 }
+const NARROW = '(max-width: 760px)';
+const isNarrow = () => typeof matchMedia !== 'undefined' && matchMedia(NARROW).matches;
+/** phone-frame scale on desktop; on a real phone (narrow screens) the app fills the screen instead (scale 0 = no frame) */
 function usePhoneScale() {
-  const calc = () => (typeof window === 'undefined' ? 1 : Math.min(1, Math.max(0.6, (window.innerHeight - 64 - 40) / 872)));
+  const calc = () => (typeof window === 'undefined' ? 1 : isNarrow() ? 0 : Math.min(1, Math.max(0.6, (window.innerHeight - 64 - 40) / 872)));
   const [s, setS] = useState(calc());
   useEffect(() => { const f = () => setS(calc()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   return s;
+}
+/** keep the current step of the journey strip in view (narrow screens, where the journey is a horizontal strip) */
+function useStripFollow(screen) {
+  useEffect(() => {
+    if (!isNarrow()) return;
+    const ol = document.querySelector('.journey ol'), li = ol && ol.querySelector('li.on'); if (!li) return;
+    const x = li.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2;
+    ol.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+  }, [screen]);
 }
 function WhyPanel({ screen }) {
   const w = WHY[screen]; const idx = SCREENS.findIndex((x) => x.id === screen);
@@ -80,11 +92,13 @@ export function AppPage() {
   const panel = useStore(ui, (s) => s.panel);
   const mode = useStore(mcpState, (s) => s.mode);
   const scale = usePhoneScale();
+  const bare = scale === 0;
+  useStripFollow(screen);
   const View = VIEWS[screen];
   const idx = SCREENS.findIndex((x) => x.id === screen);
   const darkStatus = ['onboarding', 'captain', 'tracking', 'shelf'].includes(screen);
   return (
-    <div class="app-page">
+    <div class={`app-page ${bare ? 'bare' : ''}`}>
       <aside class="journey">
         <div class="j-title"><small>Core user journey</small><b>One Dinner Run, end to end</b></div>
         <ol>
@@ -99,11 +113,11 @@ export function AppPage() {
           <button class="btn sm ghost" data-demo="reset" onClick={() => { A.resetAll(); }}><Icon name="rotate-ccw" size={14} /> Reset demo</button>
         </div>
       </aside>
-      <main class="phone-col" style={{ '--pw': `${412 * scale}px` }}>
-        <button class="ph-nav prev" data-demo="prev" aria-label="Previous screen" disabled={idx <= 0} onClick={() => JUMP[SCREENS[idx - 1].id]()}><Icon name="chevron-left" size={22} /></button>
-        <button class="ph-nav next" data-demo="next" aria-label="Next screen" disabled={idx >= SCREENS.length - 1} onClick={() => JUMP[SCREENS[idx + 1].id]()}><Icon name="chevron-right" size={22} /></button>
-        <div class="phone-sizer" style={{ width: 412 * scale, height: 872 * scale }}>
-          <div class="phone" style={{ transform: `scale(${scale})` }}>
+      <main class="phone-col" style={bare ? undefined : { '--pw': `${412 * scale}px` }}>
+        {!bare && <button class="ph-nav prev" data-demo="prev" aria-label="Previous screen" disabled={idx <= 0} onClick={() => JUMP[SCREENS[idx - 1].id]()}><Icon name="chevron-left" size={22} /></button>}
+        {!bare && <button class="ph-nav next" data-demo="next" aria-label="Next screen" disabled={idx >= SCREENS.length - 1} onClick={() => JUMP[SCREENS[idx + 1].id]()}><Icon name="chevron-right" size={22} /></button>}
+        <div class="phone-sizer" style={bare ? undefined : { width: 412 * scale, height: 872 * scale }}>
+          <div class={`phone ${bare ? 'bare' : ''}`} style={bare ? undefined : { transform: `scale(${scale})` }}>
             <div class="ph-screen">
               <StatusBar dark={darkStatus} />
               <div class={`ph-content ${dir > 0 ? 'fwd' : 'back'}`} key={screen} data-screen={screen}><View /></div>

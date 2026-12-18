@@ -7,6 +7,7 @@ import { clock } from './lib/clock.js';
 import { sleep, frames } from './lib/sleep.js';
 import { JUMP } from './ui/AppPage.jsx';
 import { worldReady, worldStarted } from './ui/WorldHost.jsx';
+import { tour, startTour, pause, resume, skip, stop, mute } from './tour/engine.js';
 
 const ROUTES = ['/', '/app', '/partner', '/ops', '/insights'];
 const withTimeout = (p, ms) => Promise.race([p, sleep(ms)]);
@@ -71,6 +72,8 @@ export function installCR() {
     /** home: scroll the pinned 3D tiffin studio (#hero) to progress p (0..1): 0 hero, ~0.45 exploded tiers, ~0.8 ring */
     async hero(p, ms = 1500) { const el = document.getElementById('hero'); if (!el) return false; await scrollToY(absTop(el) + Math.max(0, Math.min(1, p)) * (el.offsetHeight - window.innerHeight), ms); return true; },
     scrollY: (y, ms) => scrollToY(y, ms),
+    /** the narrated guided demo: CR.tour.start() (from a click, for sound), pause/resume/skip/stop/mute, CR.tour.state */
+    tour: { start: (o) => startTour(o), pause, resume, skip, stop, mute, get state() { return tour.get(); } },
     /** MCP latency multiplier (1 = realistic; 0.5 = twice as fast) */
     speed(k = 1) { mcpState.set({ speed: k }); },
     mcp: {

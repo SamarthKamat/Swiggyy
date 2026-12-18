@@ -1,0 +1,285 @@
+{
+ "voice": "af_heart",
+ "total": 159.638,
+ "beats": [
+  {
+   "id": "b01_site",
+   "lead": 0.6,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "The site opens on a 3D tiffin. Scroll, and it splits into tonight's <b>three runs</b>, each sized by our survey.",
+     "at": 0.0,
+     "dur": 6.938,
+     "pause": 0.35
+    },
+    {
+     "cap": "Then the Dinner Run plays out on a <b>real map of Goa</b>: one EV van, 30 km from the Mapusa hub to the GIM gate.",
+     "at": 7.058,
+     "dur": 8.081,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b02_app",
+   "lead": 0.5,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "The app runs the whole journey in <b>ten screens</b>, with a live 3D view and the MCP inspector alongside.",
+     "at": 15.259,
+     "dur": 6.503,
+     "pause": 0.35
+    },
+    {
+     "cap": "A student verifies, and the hostel address sets the drop point: the <b>GIM gate shelf</b>.",
+     "at": 21.882,
+     "dur": 5.245,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b03_home",
+   "lead": 0.3,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "Home shows tonight's three runs. Dinner lands at <b>8:30 PM</b>, and the cut-off counts down live.",
+     "at": 27.247,
+     "dur": 5.092,
+     "pause": 0.3
+    },
+    {
+     "cap": "Each meal pays a flat <b>₹15 run fee</b>, instead of delivery, platform and small-cart fees.",
+     "at": 32.459,
+     "dur": 5.676,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b04_captain",
+   "lead": 0.4,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "Ananya opens <b>Run Captain</b>: “Dinner for 4 under ₹900, 1 non-veg.”",
+     "at": 38.255,
+     "dur": 5.258,
+     "pause": 0.35
+    },
+    {
+     "cap": "It searches restaurants and menus through <b>Swiggy's Food MCP tools</b>; every call shows in the inspector.",
+     "at": 43.633,
+     "dur": 6.313,
+     "pause": 0.35
+    },
+    {
+     "cap": "It picks Mapusa Masala House: four thalis and dessert, <b>₹883 all-in</b>, ₹17 under budget.",
+     "at": 50.066,
+     "dur": 6.503,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b05_compare",
+   "lead": 0.3,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "It compared three kitchens: one ran over budget, another came to ₹896.",
+     "at": 56.688,
+     "dur": 4.888,
+     "pause": 0.35
+    },
+    {
+     "cap": "The Why panel ties each screen to our survey: <b>56.1%</b> asked for an AI planner.",
+     "at": 61.696,
+     "dur": 5.767,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b06_pod",
+   "lead": 0.4,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "One tap opens a <b>Wing Pod</b> for Block C · Wing 2; wingmates join from a shared link.",
+     "at": 67.583,
+     "dur": 5.526,
+     "pause": 0.35
+    },
+    {
+     "cap": "The bill splits over <b>UPI</b>: each pays for their own dish, plus an equal share of GST and fees.",
+     "at": 73.229,
+     "dur": 6.293,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b07_instamart",
+   "lead": 0.4,
+   "tail": 0.3,
+   "lines": [
+    {
+     "cap": "Cold coffee and chips from <b>Instamart</b> ride in the same van, through Instamart's own cart tools.",
+     "at": 79.642,
+     "dur": 5.697,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b08_pay",
+   "lead": 0.4,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "At checkout, payment follows <b>Swiggy's real order flow</b>:",
+     "at": 85.46,
+     "dur": 2.792,
+     "pause": 0.3
+    },
+    {
+     "cap": "payment options → place order → pending payment → status check → confirm",
+     "at": 88.372,
+     "dur": 4.338,
+     "pause": 0.4
+    },
+    {
+     "cap": "She's in the Dinner Run: cubby <b>C-14</b> is reserved, and the OTP arrives at 8:30 PM.",
+     "at": 92.83,
+     "dur": 5.53,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b09_inspector",
+   "lead": 0.3,
+   "tail": 0.2,
+   "lines": [
+    {
+     "cap": "The inspector logs every <b>MCP call</b>, with its arguments and its response.",
+     "at": 98.48,
+     "dur": 4.562,
+     "pause": 0.35
+    },
+    {
+     "cap": "Here the servers are simulated with Swiggy's published tool names; live mode is built to connect over <b>OAuth</b>.",
+     "at": 103.162,
+     "dur": 6.413,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b10_track",
+   "lead": 0.6,
+   "tail": 0.3,
+   "lines": [
+    {
+     "cap": "Now, the run itself. At <b>7:45</b> the manifest locks, and kitchens pack to it.",
+     "at": 109.695,
+     "dur": 5.134,
+     "pause": 0.4
+    },
+    {
+     "cap": "At <b>7:52</b> the EV van leaves the Mapusa hub, with the hot-box at 68 °C.",
+     "at": 114.95,
+     "dur": 5.779,
+     "pause": 0.4
+    },
+    {
+     "cap": "At <b>8:30</b>, the bags are in the gate shelf.",
+     "at": 120.849,
+     "dur": 2.535,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b11_shelf",
+   "lead": 0.4,
+   "tail": 0.3,
+   "lines": [
+    {
+     "cap": "At the gate, Ananya enters her OTP, and cubby <b>C-14</b> opens.",
+     "at": 123.503,
+     "dur": 4.194,
+     "pause": 0.4
+    },
+    {
+     "cap": "Collected in under 3 minutes, against <b>16.2 minutes</b> at the gate today.",
+     "at": 127.817,
+     "dur": 4.202,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b12_weekend",
+   "lead": 0.4,
+   "tail": 0.4,
+   "lines": [
+    {
+     "cap": "On weekends, Weekend Out books a table through <b>Dineout</b>, and finds events through <b>Scenes</b>.",
+     "at": 132.139,
+     "dur": 4.842,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b13_partner",
+   "lead": 0.5,
+   "tail": 0.4,
+   "lines": [
+    {
+     "cap": "Restaurants get each run as one <b>batched manifest</b>: cook to a forecast, not a trickle of orders.",
+     "at": 137.101,
+     "dur": 5.738,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b14_ops",
+   "lead": 0.5,
+   "tail": 0.3,
+   "lines": [
+    {
+     "cap": "The ops console tracks every run; its calculator uses the same formulas as our business case.",
+     "at": 142.959,
+     "dur": 5.818,
+     "pause": 0.35
+    },
+    {
+     "cap": "<b>₹36.7</b> contribution per cart; break-even at <b>9.9 carts</b> a run.",
+     "at": 148.897,
+     "dur": 5.154,
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b15_insights",
+   "lead": 0.5,
+   "tail": 1.0,
+   "lines": [
+    {
+     "cap": "And every number traces back to our survey of <b>173 GIM students</b>.",
+     "at": 154.171,
+     "dur": 5.347,
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

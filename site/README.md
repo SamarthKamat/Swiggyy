@@ -32,6 +32,21 @@ Live mode (`npm run serve`) works as follows:
 | `#/ops` | Ops control tower and unit-economics calculator (model.json) |
 | `#/insights` | Survey insights from 173 GIM students |
 
+## Guided demo
+
+**▶ Guided demo** (in the nav and the hero) plays a 3-minute narrated tour that drives the real prototype: the 3D tiffin and the real-map Dinner Run, all 10 app screens with live MCP calls, the partner console, the ops calculator and the survey. It is the walkthrough video's script (`src/tour/beats.js`), run live on the page through `window.CR`.
+
+- **Controls.** Pause or resume with Space, skip ahead with →, stop with Esc and mute with M. A full-screen button sits in the bar. While the demo drives, a click shield stops stray clicks from steering the app; stop the demo to explore.
+- **Voice.** 29 narration lines from Kokoro TTS (voice `af_heart`, the same as the walkthrough video) are baked into one 24 kbps Opus file (`src/assets/tour/narration.webm`, about 0.5 MB). Web Audio decodes it once and plays each line from its offset. The audio clock also drives the UI steps, so Pause freezes both together. Without Web Audio, or with sound blocked, the demo runs on a timer with captions only.
+- **Skip.** Skip finishes the current part's steps at speed rather than jumping, so the next part always starts from the right app state.
+- **Rebuild the narration.** `python3 scripts/bake_tour_audio.py` (needs ffmpeg with libopus) reads the walkthrough voice-over in `../video/walkthrough/vo` (part of the full source package; the GitHub repo ships the baked files only) and writes `narration.webm` and `src/tour/narration.json` (captions, offsets and timing).
+
+## Works on any device
+
+- **No WebGL.** Some college and office laptops block WebGL (old GPU drivers, remote desktops, locked-down browsers). The site checks once (`src/lib/gl.js`). If WebGL is missing, the 3D tiffin and the 3D map switch to still renders of the same scenes (`src/assets/posters/`), with a slow drift. Everything else, including the whole app, works as normal. Add `?nogl` to the URL (for example `#/app?nogl`) to preview this.
+- **Phones (≤ 760 px).** The app fills the screen like a real app, the journey becomes a swipeable strip under the nav, and the Live 3D, Inspector and Why panels sit below it. The nav keeps the mark and scrollable route tabs.
+- **Tablets and small laptops.** The nav tabs scroll when space runs out, and wide tables scroll inside their panels.
+
 ## Home page design
 
 - **Product studio hero.** A steel tiffin, lit by a real HDRI, sits in front of extruded CAMPUS RUN letters. Drag it to turn it. Scrolling explodes it into its three tiers: Snack, Dinner and Midnight. Leader-line labels count up to the survey shares (44.5%, 86.1%, 74.0%). Click a tier to focus it. A 3D text ring then introduces the flat ₹15 run fee.
@@ -69,12 +84,13 @@ Every run follows the same pattern: the van departs 7 minutes after cut-off and 
 
 ## Scripted demo: `window.CR`
 
-`window.CR` drives the demo. Every method returns a Promise that resolves when the UI has settled. See `src/demo.js`.
+`window.CR` drives the demo. Every method returns a Promise that resolves when the UI has settled. See `src/demo.js`. The guided demo uses it too: `CR.tour.start()` (call it from a click, so the browser allows sound), plus `pause`, `resume`, `skip`, `stop`, `mute` and `CR.tour.state`. `CR.tour.start({ rate: 4 })` runs the narration clock four times faster with captions only, for QA.
 
 ## Data and credits
 
 - **Survey.** `src/data/crosstabs.json` holds the aggregated cross-tabs from our Google Form (n = 173). The raw responses are private primary research and are not in this repo. `scripts/gen-data.mjs` rebuilds the cross-tabs only when `../responses.csv` is present.
 - **Dish photos.** From Wikimedia Commons, each under its own CC licence. Authors and licences are in `src/assets/photos/photos.json` and in the site's Credits panel. `scripts/fetch_photos.py` re-fetches them. Dishes without a suitable photo fall back to an icon.
 - **Studio lighting.** Poly Haven HDRI (CC0).
+- **Narration.** Kokoro-82M text-to-speech (Apache-2.0), voice `af_heart`.
 - **Libraries.** three.js, Preact, Lenis and esbuild (MIT), Lucide icons (ISC) and 3d-tiles-renderer (Apache-2.0).
 - **Map data.** See *Real-world map* above. The Sentinel-2 imagery licence is non-commercial, which fits a student concept prototype.

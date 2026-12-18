@@ -7,6 +7,9 @@ import { createStudio } from '../../three/studio/studio.js';
 import { onScroll, trackProgress, scrollToEl, AUTOMATED } from '../fx.js';
 import { Icon } from '../common.jsx';
 import { SURVEY, H } from '../../lib/model.js';
+import { glOK } from '../../lib/gl.js';
+import { TourButton } from '../Tour.jsx';
+import studioPosterUrl from '../../assets/posters/studio.webp';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -28,6 +31,7 @@ export function StudioTrack() {
 
   useEffect(() => {
     let studio = null;
+    if (!glOK()) { setFailed(true); return undefined; }
     try {
       studio = createStudio({
         canvas: canvas.current, lowPower: AUTOMATED,
@@ -85,7 +89,7 @@ export function StudioTrack() {
             <p>Remote campuses sit outside every on-demand radius. <b>Swiggy CampusRun</b> batches a campus's orders into three scheduled runs, with a flat ₹15 run fee.</p>
             <div class="st-cta">
               <a class="btn btn-ink magnetic" href="#/app" data-demo="cta-app">Open the prototype <Icon name="arrow-right" size={17} /></a>
-              <button class="btn btn-ghost magnetic" data-demo="cta-story" onClick={() => scrollToEl(document.getElementById('story'), 0)}><Icon name="play" size={15} /> Watch a run</button>
+              <TourButton variant="hero" />
             </div>
           </div>
         </div>
@@ -113,7 +117,7 @@ export function StudioTrack() {
           <h2>One flat ₹15<br />run fee.</h2>
           <a class="btn btn-white magnetic" href="#features" onClick={(e) => { e.preventDefault(); scrollToEl(document.getElementById('features'), 60); }}>See what's inside <Icon name="arrow-down" size={16} /></a>
         </div>
-        {failed && <div class="st-fallback"><h1 class="st-h1">Three runs a day.<br /><em>Every campus in range.</em></h1></div>}
+        {failed && <div class="st-still" style={{ backgroundImage: `url(${studioPosterUrl})` }} role="img" aria-label="A three-tier steel tiffin in front of the words CAMPUS RUN" />}
       </div>
     </section>
   );
