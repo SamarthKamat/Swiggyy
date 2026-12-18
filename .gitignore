@@ -1,11 +1,12 @@
 # dependencies and build output
 node_modules/
-site/dist/
-site/CampusRun_Website.html
-site/src/styles/brand-tokens.gen.css
-site/src/assets/photos/index.gen.js
-site/qa/shots/
+frontend/dist/
+frontend/src/styles/brand-tokens.gen.css
+frontend/src/assets/photos/index.gen.js
+frontend/qa/shots/
 __pycache__/
+.pytest_cache/
+.venv/
 *.log
 .DS_Store
 

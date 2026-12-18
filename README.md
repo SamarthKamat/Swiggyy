@@ -9,7 +9,7 @@
 **Team Syntara** (Samarth & Yogendra) · Goa Institute of Management<br>
 Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India's college students?*
 
-[**⬇ Download the website**](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw) (then press **▶ Guided demo** for a 3-minute narrated tour) &nbsp;·&nbsp; [**▶ Prototype walkthrough**](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) &nbsp;·&nbsp; [**▶ Presentation video**](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) &nbsp;·&nbsp; [**Full strategy deck**](https://drive.google.com/drive/folders/15tnh7estFloKhxtIPgc-VBCaIqAJ7jZW)
+[**▶ Open the live prototype**](https://swiggy-campusrun.onrender.com) (then press **▶ Guided demo** for a 3-minute narrated tour) &nbsp;·&nbsp; [**▶ Prototype walkthrough**](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) &nbsp;·&nbsp; [**▶ Presentation video**](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) &nbsp;·&nbsp; [**Full strategy deck**](https://drive.google.com/drive/folders/15tnh7estFloKhxtIPgc-VBCaIqAJ7jZW)
 
 </div>
 
@@ -20,7 +20,7 @@ Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India'
 1. [Everything in one place](#everything-in-one-place)
 2. [The idea in 30 seconds](#the-idea-in-30-seconds)
 3. [Business case](#business-case): [insight](#1-campus-insight) · [solution](#2-proposed-solution) · [journey](#3-user-journey-and-experience) · [impact](#4-business-impact) · [execution](#5-execution-plan)
-4. [The prototype](#the-prototype): [guided demo](#guided-demo) · [works on any device](#works-on-any-device)
+4. [The prototype](#the-prototype): [guided demo](#guided-demo) · [works on any device](#works-on-any-device) · [how it is built](#how-it-is-built)
 5. [Run it](#run-it)
 6. [Run Captain on Swiggy MCP](#run-captain-on-swiggy-mcp)
 7. [Primary research](#primary-research)
@@ -31,8 +31,8 @@ Swiggy Food for Thought Challenge 2.0: *What should Swiggy build next for India'
 
 | What | Where |
 | --- | --- |
-| **Working website**: the whole site in one file, works offline, with a built-in 3-minute narrated guided demo | [`CampusRun_Website.html`](CampusRun_Website.html) in this repo, or a [one-click download](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw). Open it in Chrome or Edge. |
-| **Website source code** | [`site/`](site): Preact, three.js and esbuild, plus a mock and live Swiggy MCP server |
+| **Live prototype**: a React app on a Flask backend, with a built-in 3-minute narrated guided demo | [swiggy-campusrun.onrender.com](https://swiggy-campusrun.onrender.com). It opens in any modern browser, on laptops and phones. |
+| **Source code** | [`frontend/`](frontend): React 19, three.js and esbuild · [`backend/`](backend): Flask, with the simulated Swiggy MCP servers and the live-mode OAuth proxy |
 | **Prototype walkthrough video** | [Google Drive, folder 2](https://drive.google.com/drive/folders/1wWFq0YB3bimg1VDdOKsUFi5mwz7V2CEk) |
 | **Presentation video** | [Google Drive, folder 1](https://drive.google.com/drive/folders/11K8BgfDeIePPdamaX5I6qB3JBPViNXNB) |
 | **Full strategy deck** (24 slides, PDF) | [Google Drive, folder 3](https://drive.google.com/drive/folders/15tnh7estFloKhxtIPgc-VBCaIqAJ7jZW) |
@@ -124,11 +124,11 @@ The five slides we submitted, with the key points of each.
 
 <img src="docs/images/business-case/5-execution-plan.jpg" alt="Slide 5: Execution plan" width="100%">
 
-The last slide carries two QR codes: one downloads this website, and the other opens the Drive folder with the videos and the full deck.
+The last slide carries two QR codes: one opens the live website, and the other opens the Drive folder with the videos and the full deck.
 
 ## The prototype
 
-[`CampusRun_Website.html`](CampusRun_Website.html) is the complete website in a single self-contained file. It runs on simulated Swiggy MCP servers that use the real tool names and parameters, with fictional Goa data and realistic latency.
+The prototype is live at **[swiggy-campusrun.onrender.com](https://swiggy-campusrun.onrender.com)**. It is a React app served by a Flask backend. The backend runs simulated Swiggy MCP servers that use the real tool names and parameters, with fictional Goa data and realistic latency, and every visitor gets their own simulated account.
 
 | Route | What it shows |
 | --- | --- |
@@ -158,7 +158,7 @@ On the prototype page, the demo docks beside the phone as a presenter panel with
 
 <img src="docs/images/website/guided-demo.jpg" alt="The guided demo docked beside the phone: chapters, captions and controls" width="100%">
 
-The voice is the same as in the walkthrough video, about 0.5 MB of Opus audio inside the file, played through Web Audio. One audio clock drives both the voice and the on-screen steps, so Pause freezes them together. Without sound, the demo runs with captions only.
+The voice is the same as in the walkthrough video, about 0.5 MB of Opus audio, played through Web Audio. One audio clock drives both the voice and the on-screen steps, so Pause freezes them together. Without sound, the demo runs with captions only.
 
 ### Works on any device
 
@@ -170,6 +170,25 @@ The voice is the same as in the walkthrough video, about 0.5 MB of Opus audio in
   - a Pixel 7;
   - a browser with WebGL blocked;
   - a CPU slowed down 4×.
+
+### How it is built
+
+```
+Browser: React 19 app (three.js 3D, guided demo, MCP Inspector)
+   │  MCP over Streamable HTTP: JSON-RPC 2.0, protocol 2025-06-18, JSON or SSE
+   ▼
+Flask backend on Render (Gunicorn)
+   ├─ /mcp/food · /mcp/im · /mcp/dineout · /mcp/scenes · /mcp/campusrun
+   │    69 simulated tools with Swiggy's names and parameters, one simulated account per visitor
+   ├─ /api/config · /api/health
+   └─ /mcp/live/<server>: OAuth 2.1 + PKCE proxy to mcp.swiggy.com (local live mode only)
+```
+
+- **Frontend** ([`frontend/`](frontend)): React 19 with hooks and small stores, three.js for the tiffin studio and the real-terrain map of North Goa, and Lenis smooth scroll. esbuild produces a content-hashed bundle with Brotli copies: 2.6 MB of JavaScript travels as about 0.9 MB.
+- **Backend** ([`backend/`](backend)): Flask on Gunicorn. It serves the app with long-lived caching and runs the five MCP servers. Each request carries the visitor's session, so carts, Wing Pods, orders and shelf cubbies never mix between visitors.
+- **Two copies of the state, one result.** The same servers also exist in the browser, and every answer from Flask is replayed there. If the server restarts or the network drops mid-demo, the prototype continues in the browser without losing the cart. A pytest suite checks that the Python and JavaScript servers answer every one of the 69 tools byte for byte the same.
+- **Tested:** 23 backend tests (pytest), 22 frontend tests (`npm test`), the full guided demo against Flask with zero differences, and six device profiles.
+- **Deployed** from this repository's [`Dockerfile`](Dockerfile) with the [`render.yaml`](render.yaml) Blueprint. Search engines are asked not to index it (`noindex`).
 
 **One Dinner Run in the student app**
 
@@ -202,32 +221,45 @@ The voice is the same as in the walkthrough video, about 0.5 MB of Opus audio in
 
 ## Run it
 
-**Open the website, no install needed.** Download [`CampusRun_Website.html`](CampusRun_Website.html) (on its GitHub page, choose *Download raw file*) or use the [one-click download](https://drive.google.com/uc?export=download&id=16ToQ1E6mJXe8NFF3y5mPLc3avFcOZndw), then open the file in Chrome or Edge. It works offline. Only the optional Google map modes need internet, and Google Photorealistic 3D Tiles need your own API key.
+**Use it online:** [swiggy-campusrun.onrender.com](https://swiggy-campusrun.onrender.com). The free server sleeps when nobody has used it for a while, so the first visit after a quiet spell can take up to a minute to load.
 
-**Build from source** (Node 18+):
-
-```bash
-cd site
-npm install
-npm run build     # site/dist: opens straight from file://
-npm test          # mock Swiggy MCP server, live-mode proxy and every app flow
-npm run qa        # Playwright screenshots of every route and app screen (fails on any console error)
-npm run qa:tour   # plays the whole guided demo; fails unless all 15 parts finish with 0 errors
-npm run qa:devices  # laptops, tablet, phone, WebGL blocked, slow CPU
-npm run single    # site/CampusRun_Website.html: the single-file build
-```
-
-**Live mode** against Swiggy's MCP servers, through the local server:
+**Run it on your computer** (Node 18+ and Python 3.11+):
 
 ```bash
-cd site
-npm run serve              # http://localhost:5173 with the live-mode proxy to mcp.swiggy.com
-npm run serve -- --mock    # the same, against the local mock server (offline demo)
+cd frontend && npm install && npm run build && cd ..
+cd backend && pip install -r requirements-dev.txt
+python -m campusrun          # http://127.0.0.1:5173/
 ```
 
-Sign-in uses OAuth 2.1 with PKCE. Tokens stay in the server's memory and never reach the browser or the disk. Order-placing tools (`place_food_order`, `checkout`, `book_table`, `place_event_order` and others) return a local dry run unless the server is started with `--allow-real-orders`.
+**Or with Docker:**
 
-See [`site/README.md`](site/README.md) for the home-page design, the real-world map (including how to add your own Google Maps key, which is never committed), the `window.CR` demo API and the data credits.
+```bash
+docker build -t campusrun . && docker run -p 10000:10000 campusrun   # http://localhost:10000/
+```
+
+**Tests:**
+
+```bash
+cd backend && python -m pytest              # routes, sessions, live proxy, Python vs JavaScript parity of all 69 tools
+cd frontend && npm test                     # every MCP tool over Streamable HTTP, protocol behaviour, every app flow
+npm run qa:tour -- --url http://127.0.0.1:5173/      # the whole guided demo on Flask; fails on any error or parity difference
+npm run qa:devices -- --url http://127.0.0.1:5173/   # laptops, tablet, phone, WebGL blocked, slow CPU
+```
+
+**Deploy:** on Render, choose *New → Blueprint* and pick this repository. [`render.yaml`](render.yaml) builds the Dockerfile on the free plan in Singapore and health-checks `/api/health`.
+
+**Live mode** against Swiggy's MCP servers, on your own computer:
+
+```bash
+cd backend && python -m campusrun --live    # then sign in at http://127.0.0.1:5173/auth/login
+```
+
+- **Sign-in:** OAuth 2.1 with PKCE.
+- **Tokens:** they stay in the server's memory and never reach the browser or the disk.
+- **Order safety:** order-placing tools (`place_food_order`, `checkout`, `book_table`, `place_event_order` and others) return a local dry run unless the server is started with `--allow-real-orders`.
+- **Not online:** live mode is off on the online deployment.
+
+See [`backend/README.md`](backend/README.md) for the endpoints, sessions and configuration. See [`frontend/README.md`](frontend/README.md) for the home-page design, the real-world map (including how to add your own Google Maps key, which is never committed), the `window.CR` demo API and the data credits.
 
 ## Run Captain on Swiggy MCP
 
@@ -235,7 +267,7 @@ Run Captain is a conversational planner built on Swiggy's MCP servers for Food, 
 
 For "Dinner for 4 under ₹900, 1 non-veg", it calls `search_restaurants` → `search_menu` (with `vegFilter`) → `update_food_cart` → `get_food_cart` → `search_products` → `update_cart`, then proposes a cart within budget with a per-person split. Weekend Out books through Dineout (`search_restaurants_dineout` → `get_available_slots` → `book_table`) and finds events through Scenes (`discover_events`). CampusRun itself is proposed as its own MCP server.
 
-The recorded walkthrough made **41 MCP tool calls with 0 errors**: Food 20, Instamart 9, Dineout 3, Scenes 1 and CampusRun 8. Live mode follows Swiggy's published MCP contract and is tested against a local mock server. It has not been run against Swiggy's production servers.
+The recorded walkthrough made **41 MCP tool calls with 0 errors**: Food 20, Instamart 9, Dineout 3, Scenes 1 and CampusRun 8. On the live site these calls travel over real HTTP to the Flask backend; open the MCP Inspector on the prototype page to watch each request and response. Live mode follows Swiggy's published MCP contract and is tested against a local mock server. It has not been run against Swiggy's production servers.
 
 ## Primary research
 
@@ -250,8 +282,9 @@ The recorded walkthrough made **41 MCP tool calls with 0 errors**: Food 20, Inst
 
 | Path | Contents |
 | --- | --- |
-| [`CampusRun_Website.html`](CampusRun_Website.html) | The ready-to-open single-file website |
-| [`site/`](site) | Website source (Preact, three.js, esbuild), the mock and live Swiggy MCP server, tests, and the map and photo scripts |
+| [`frontend/`](frontend) | React app (three.js, esbuild): the website, the student app, the in-browser simulation, tests and the map and photo scripts |
+| [`backend/`](backend) | Flask app: serves the frontend, runs the simulated Swiggy MCP servers per visitor, live-mode OAuth proxy, pytest suites |
+| [`Dockerfile`](Dockerfile), [`render.yaml`](render.yaml) | One image (React build + Flask on Gunicorn) and the Render Blueprint that deploys it |
 | [`model/`](model) | `build_model.py` writes `model.json` and `survey.json`, the single source of every number in the deck, site and videos |
 | [`brand/`](brand) | Design tokens and fonts |
 | [`docs/images/`](docs/images) | The slides and screenshots used in this README |
@@ -259,8 +292,8 @@ The recorded walkthrough made **41 MCP tool calls with 0 errors**: Food 20, Inst
 ## Credits
 
 - **Map data:** imagery from Sentinel-2 cloudless 2023 by EOX (Copernicus data, CC BY-NC-SA 4.0); elevation from AWS Terrain Tiles; roads © OpenStreetMap contributors, routed with OSRM. The optional Google Maps and Google Photorealistic 3D Tiles modes are subject to Google's terms.
-- **Dish photos:** Wikimedia Commons, each under its own CC licence (authors in `site/src/assets/photos/photos.json`). Studio lighting: a Poly Haven HDRI (CC0).
-- **Libraries:** three.js, Preact, Lenis and esbuild (MIT), 3d-tiles-renderer (Apache-2.0) and Lucide icons (ISC).
+- **Dish photos:** Wikimedia Commons, each under its own CC licence (authors in `frontend/src/assets/photos/photos.json`). Studio lighting: a Poly Haven HDRI (CC0).
+- **Libraries:** React, three.js, Lenis and esbuild (MIT), 3d-tiles-renderer (Apache-2.0), Lucide icons (ISC), Flask (BSD-3-Clause) and Gunicorn (MIT).
 - **Fonts:** Bricolage Grotesque, Plus Jakarta Sans and JetBrains Mono (OFL).
 - **Narration:** Kokoro-82M text-to-speech (Apache-2.0), voice `af_heart`, for the videos and the guided demo.
 - **Sources:** [Swiggy Builders MCP docs](https://mcp.swiggy.com/builders/docs/) and Swiggy's press release on [ordering inside ChatGPT and Claude](https://www.swiggy.com/corporate/press-release/swiggy-now-lets-you-order-food-dineout-and-shop-on-instamart-directly-inside-chatgpt-and-claude/).

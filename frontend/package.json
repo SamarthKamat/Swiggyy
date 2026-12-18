@@ -1,0 +1,27 @@
+{
+  "name": "campusrun-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Swiggy CampusRun concept prototype (Team Syntara, GIM) for Swiggy Food for Thought 2.0: React frontend",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "serve": "cd ../backend && python -m campusrun",
+    "test": "node server/test.mjs",
+    "qa": "node qa/shoot.mjs",
+    "qa:tour": "node qa/tour.mjs",
+    "qa:devices": "node qa/devices.mjs"
+  },
+  "devDependencies": {
+    "3d-tiles-renderer": "^0.5.5",
+    "esbuild": "^0.28.2",
+    "lenis": "^1.3.31",
+    "lucide-static": "^1.93.0",
+    "three": "^0.187.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,17 @@
+# Render Blueprint: one web service built from the Dockerfile (React build + Flask on Gunicorn).
+# Render dashboard → New → Blueprint → this repository, or create the service with the Render API.
+services:
+  - type: web
+    name: swiggy-campusrun
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Live mode holds one Swiggy sign-in per server process: never enable it on a shared deployment.
+      - key: CAMPUSRUN_LIVE
+        value: "0"
