@@ -35,6 +35,16 @@ function App() {
   );
 }
 
+// Some previewers show this file as an inline (srcdoc) frame. There, "#/app" links resolve against the previewer's
+// own address and would load that page in place of the site. Only in that case, follow them here by setting the hash.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+  if (!a || a.href.split('#')[0] === location.href.split('#')[0]) return; // a normal page keeps "#…" links in this document
+  e.preventDefault();
+  location.hash = a.getAttribute('href');
+});
+
 ui.set({ route: parse() });
 installCR();
 render(<App />, document.getElementById('root'));
