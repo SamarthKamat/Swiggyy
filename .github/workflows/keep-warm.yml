@@ -1,4 +1,5 @@
 # Render's free plan puts the web service to sleep after 15 idle minutes, and waking it takes up to a minute.
+# Once awake, the server also pings itself in the same hours (backend/campusrun/keepawake.py); this job wakes it.
 # This pings the health check every 10 minutes from 6:30 AM to 1:30 AM India time (01:00-19:59 UTC), so the
 # prototype opens at once for anyone scanning the QR code by day. Overnight it sleeps: that keeps it to about
 # 590 of the 750 free instance hours a Render workspace gets each month, leaving room for other free services.

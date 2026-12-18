@@ -24,7 +24,7 @@ from flask import Flask, Response, abort, jsonify, redirect, request, send_file
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import safe_join
 
-from . import __version__
+from . import __version__, keepawake
 from .live import LiveProxy
 from .mcp_base import Ctx
 from .servers import SERVERS
@@ -264,4 +264,5 @@ def create_app(dist=None, latency=True, live=None, upstream=None, allow_real_ord
         return Response(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Request body too large"}}), 413,
                         content_type="application/json")
 
+    keepawake.start()   # on Render's free plan only: see keepawake.py
     return app
