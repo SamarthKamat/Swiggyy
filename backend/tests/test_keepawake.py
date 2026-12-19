@@ -18,6 +18,20 @@ def test_parse_hours():
         keepawake.parse_hours("5-24")
 
 
+def test_round_the_clock_until_an_end_date():
+    end = keepawake.parse_until("2027-01-15")
+    assert end == keepawake.dt.datetime(2027, 1, 16, tzinfo=keepawake.dt.timezone.utc)
+    allday = keepawake.parse_hours("0-23")
+    at = lambda *a: keepawake.dt.datetime(*a, tzinfo=keepawake.dt.timezone.utc)
+    assert keepawake.hours_at(at(2026, 12, 19, 22), allday, end) == allday
+    assert keepawake.hours_at(at(2027, 1, 15, 23, 59), allday, end) == allday
+    assert keepawake.hours_at(at(2027, 1, 16, 0, 0), allday, end) == set(range(1, 20))
+    assert keepawake.hours_at(at(2030, 1, 1), allday, None) == allday     # no end date: no change
+    assert keepawake.parse_until("") is None
+    with pytest.raises(ValueError):
+        keepawake.parse_until("15/01/2027")
+
+
 def test_off_without_a_public_url(monkeypatch):
     monkeypatch.delenv("RENDER_EXTERNAL_URL", raising=False)
     monkeypatch.delenv("CAMPUSRUN_KEEP_AWAKE_URL", raising=False)

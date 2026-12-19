@@ -221,7 +221,7 @@ Flask backend on Render (Gunicorn)
 
 ## Run it
 
-**Use it online:** [swiggy-campusrun.onrender.com](https://swiggy-campusrun.onrender.com). The free server sleeps when nobody has used it for a while. Once it is up, it keeps itself awake from 6:30 AM to 1:30 AM India time (`backend/campusrun/keepawake.py`), and a GitHub Actions job wakes it in the morning. Outside those hours, the first visit can take up to a minute to load.
+**Use it online:** [swiggy-campusrun.onrender.com](https://swiggy-campusrun.onrender.com). It runs on Render's free plan, which puts a server to sleep when nobody has used it for a while. Through judging (until 15 January 2027) the server keeps itself awake around the clock; after that, from 6:30 AM to 1:30 AM India time (`backend/campusrun/keepawake.py`). If it has been asleep, the first visit can take up to a minute to load.
 
 **Run it on your computer** (Node 18+ and Python 3.11+):
 

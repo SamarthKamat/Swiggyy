@@ -20,3 +20,8 @@ services:
       # Live mode holds one Swiggy sign-in per server process: never enable it on a shared deployment.
       - key: CAMPUSRUN_LIVE
         value: "0"
+      # Awake around the clock through judging, then 6:30 AM-1:30 AM India time (backend/campusrun/keepawake.py)
+      - key: CAMPUSRUN_KEEP_AWAKE_UTC
+        value: "0-23"
+      - key: CAMPUSRUN_KEEP_AWAKE_UNTIL
+        value: "2027-01-15"

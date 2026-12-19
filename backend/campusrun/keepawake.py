@@ -7,6 +7,9 @@ as inbound traffic. It only pings within the UTC hours of CAMPUSRUN_KEEP_AWAKE_U
 6:30 AM to 1:30 AM India time). That uses about 590 of the 750 free instance hours a Render workspace gets each
 month; "0-23" keeps it up all day and night.
 
+CAMPUSRUN_KEEP_AWAKE_UNTIL (YYYY-MM-DD, UTC) ends those hours after that day and falls back to the default, so a
+round-the-clock setting for judging cannot quietly use up a later month's free hours (24 h x 31 days = 744 of 750).
+
 It runs only where the public URL is known: Render sets RENDER_EXTERNAL_URL; elsewhere set CAMPUSRUN_KEEP_AWAKE_URL.
 CAMPUSRUN_KEEP_AWAKE=0 turns it off. It cannot start a stopped instance: the first visit of the day, or the GitHub
 Actions job in .github/workflows/keep-warm.yml, does that.
@@ -43,7 +46,20 @@ def parse_hours(spec):
     return hours
 
 
-def start(url=None, hours=None, interval=INTERVAL_S):
+def parse_until(raw):
+    """'2027-01-15' -> the end of that day in UTC (when the default hours take over); '' -> None, no end."""
+    raw = (raw or "").strip()
+    if not raw:
+        return None
+    return dt.datetime.combine(dt.date.fromisoformat(raw) + dt.timedelta(days=1), dt.time(), dt.timezone.utc)
+
+
+def hours_at(now, active, until=None):
+    """The hours to ping in at `now`: `active` until the end date, then the default."""
+    return active if until is None or now < until else parse_hours(DEFAULT_HOURS)
+
+
+def start(url=None, hours=None, interval=INTERVAL_S, until=None):
     """Start the keep-awake thread once per process. Returns the thread, or None when it does not apply."""
     global _thread
     if os.environ.get("CAMPUSRUN_KEEP_AWAKE", "1").strip().lower() in ("0", "false", "no", "off"):
@@ -57,13 +73,20 @@ def start(url=None, hours=None, interval=INTERVAL_S):
     except ValueError:
         log.warning("keep-awake: cannot read CAMPUSRUN_KEEP_AWAKE_UTC=%r, using %s", spec, DEFAULT_HOURS)
         spec, active = DEFAULT_HOURS, parse_hours(DEFAULT_HOURS)
+    raw_until = os.environ.get("CAMPUSRUN_KEEP_AWAKE_UNTIL", "") if until is None else until
+    try:
+        end = parse_until(raw_until)
+    except ValueError:
+        log.warning("keep-awake: cannot read CAMPUSRUN_KEEP_AWAKE_UNTIL=%r, ignoring it", raw_until)
+        end = None
     target = url.rstrip("/") + "/api/health"
 
     stop = threading.Event()
 
     def loop():
         while not stop.wait(interval):
-            if dt.datetime.now(dt.timezone.utc).hour not in active:
+            now = dt.datetime.now(dt.timezone.utc)
+            if now.hour not in hours_at(now, active, end):
                 continue
             try:
                 req = urllib.request.Request(target, headers={"User-Agent": "campusrun-keep-awake"})
@@ -78,5 +101,6 @@ def start(url=None, hours=None, interval=INTERVAL_S):
         _thread = threading.Thread(target=loop, name="keep-awake", daemon=True)
         _thread.stop = stop   # set() ends the loop (tests)
         _thread.start()
-    print(f"keep-awake: pinging {target} every {interval} s during UTC hours {spec}", flush=True)
+    later = f" through {raw_until.strip()}, then {DEFAULT_HOURS}" if end and spec != DEFAULT_HOURS else ""
+    print(f"keep-awake: pinging {target} every {interval} s during UTC hours {spec}{later}", flush=True)
     return _thread

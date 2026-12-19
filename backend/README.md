@@ -114,6 +114,7 @@ python -m campusrun --live --allow-real-orders   # let order-placing tools reach
 | `SWIGGY_MCP_URL` | `https://mcp.swiggy.com` | Live-mode upstream |
 | `CAMPUSRUN_PUBLIC_URL` | from the request | Base URL for the OAuth redirect |
 | `CAMPUSRUN_KEEP_AWAKE_UTC` | `1-19` | UTC hours in which the server pings its own `/api/health` every 10 minutes so Render's free plan doesn't put it to sleep (6:30 AM to 1:30 AM India time; `0-23` = always). Runs only where `RENDER_EXTERNAL_URL` or `CAMPUSRUN_KEEP_AWAKE_URL` is set |
+| `CAMPUSRUN_KEEP_AWAKE_UNTIL` | none | `YYYY-MM-DD`: after this day (UTC) the keep-awake hours go back to `1-19`. The live site uses `0-23` until `2027-01-15` |
 | `CAMPUSRUN_KEEP_AWAKE` | on | `0` turns the keep-awake pings off |
 
 **Protections:**
